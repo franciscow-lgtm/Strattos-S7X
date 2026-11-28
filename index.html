@@ -26,6 +26,15 @@ a{color:#B8401C}a:hover{color:#8E2F12}
 .h2{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:#16202B;margin:0;display:flex;align-items:center;gap:12px}
 .n{width:36px;height:36px;border-radius:50%;background:#16202B;color:#FFFFFF;font-size:17px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .sub{margin:0;font-size:16px;color:#5E6773;line-height:1.5}
+.ver{align-self:flex-start;margin-top:6px;border:1px solid #16202B;background:#FFFFFF;color:#16202B;font:600 14px Inter,sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ver:active{background:#16202B;color:#FFFFFF}
+.pt{cursor:pointer;transition:opacity .25s}.pt .ring{opacity:0}
+#mapa.on .pt{opacity:.18}#mapa.on .pt.sel{opacity:1}#mapa.on .pt.sel .ring{opacity:1;animation:pl 1.2s ease-in-out infinite}
+.pt .ring{transform-box:fill-box;transform-origin:center}
+@keyframes pl{0%,100%{transform:scale(.8)}50%{transform:scale(1.35)}}
+#etq{text-align:center;font:600 16px Inter,sans-serif;color:#5E6773;padding:8px 0 2px}#mapa.on #etq{color:#B8401C}
+#volver{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:#16202B;color:#FFFFFF;border:0;border-radius:999px;padding:14px 20px;font:600 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none;z-index:9;min-height:44px}
+.flash{box-shadow:0 0 0 3px #E8693F}
 </style>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}</style>
 </head>
@@ -48,7 +57,7 @@ a{color:#B8401C}a:hover{color:#8E2F12}
 <section style="display: flex; flex-direction: column; gap: 18px">
 <h2 class="h2">Mapa de la bici</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
-<figure style="margin: 0; flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 18px; padding: 16px">
+<figure id="mapa" style="margin: 0; position: relative; flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 18px; padding: 16px">
 <svg viewBox="-40 0 880 560" role="img" aria-label="Dibujo de bicicleta de ruta con sus partes numeradas" style="width: 100%; height: auto; display: block">
 <g fill="none" stroke="#9AA3AD" stroke-width="10"><circle cx="190" cy="330" r="132"/><circle cx="610" cy="330" r="132"/></g>
 <g fill="none" stroke="#D8DCE0" stroke-width="5"><circle cx="190" cy="330" r="116"/><circle cx="610" cy="330" r="116"/></g>
@@ -64,25 +73,22 @@ a{color:#B8401C}a:hover{color:#8E2F12}
 <path d="M370 340 L402 398 M392 398 L418 398" stroke="#5E6773" stroke-width="7" stroke-linecap="round"/>
 <path d="M370 300 L190 312 M370 380 L205 372" stroke="#9AA3AD" stroke-width="3"/>
 <rect x="196" y="360" width="20" height="34" rx="5" fill="#5E6773"/>
-<g stroke="#B8401C" stroke-width="2"><line x1="445" y1="30" x2="445" y2="146"/><line x1="800" y1="230" x2="597" y2="270"/><line x1="800" y1="130" x2="662" y2="160"/><line x1="560" y1="30" x2="585" y2="126"/><line x1="670" y1="30" x2="650" y2="124"/><line x1="322" y1="30" x2="322" y2="92"/><line x1="225" y1="60" x2="325" y2="128"/><line x1="440" y1="520" x2="400" y2="393"/><line x1="110" y1="520" x2="190" y2="330"/><line x1="240" y1="520" x2="206" y2="385"/><line x1="800" y1="330" x2="634" y2="322"/><line x1="800" y1="430" x2="719" y2="370"/><line x1="-10" y1="330" x2="58" y2="330"/><line x1="330" y1="520" x2="370" y2="340"/></g>
-<g fill="#B8401C" stroke="#FFFFFF" stroke-width="2"><circle cx="445" cy="146" r="5"/><circle cx="597" cy="270" r="5"/><circle cx="662" cy="160" r="5"/><circle cx="585" cy="126" r="5"/><circle cx="650" cy="124" r="5"/><circle cx="322" cy="92" r="5"/><circle cx="325" cy="128" r="5"/><circle cx="400" cy="393" r="5"/><circle cx="190" cy="330" r="5"/><circle cx="206" cy="385" r="5"/><circle cx="634" cy="322" r="5"/><circle cx="719" cy="370" r="5"/><circle cx="58" cy="330" r="5"/><circle cx="370" cy="340" r="5"/></g>
-<g font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">
-<g><circle cx="445" cy="30" r="17" fill="#B8401C"/><text x="445" y="36" fill="#FFFFFF">1</text></g>
-<g><circle cx="800" cy="230" r="17" fill="#B8401C"/><text x="800" y="236" fill="#FFFFFF">2</text></g>
-<g><circle cx="800" cy="130" r="17" fill="#B8401C"/><text x="800" y="136" fill="#FFFFFF">3</text></g>
-<g><circle cx="560" cy="30" r="17" fill="#B8401C"/><text x="560" y="36" fill="#FFFFFF">4</text></g>
-<g><circle cx="670" cy="30" r="17" fill="#B8401C"/><text x="670" y="36" fill="#FFFFFF">5</text></g>
-<g><circle cx="322" cy="30" r="17" fill="#B8401C"/><text x="322" y="36" fill="#FFFFFF">6</text></g>
-<g><circle cx="225" cy="60" r="17" fill="#B8401C"/><text x="225" y="66" fill="#FFFFFF">7</text></g>
-<g><circle cx="440" cy="520" r="17" fill="#B8401C"/><text x="440" y="526" fill="#FFFFFF">8</text></g>
-<g><circle cx="110" cy="520" r="17" fill="#B8401C"/><text x="110" y="526" fill="#FFFFFF">9</text></g>
-<g><circle cx="240" cy="520" r="17" fill="#B8401C"/><text x="240" y="526" fill="#FFFFFF">10</text></g>
-<g><circle cx="800" cy="330" r="17" fill="#B8401C"/><text x="800" y="336" fill="#FFFFFF">11</text></g>
-<g><circle cx="800" cy="430" r="17" fill="#B8401C"/><text x="800" y="436" fill="#FFFFFF">12</text></g>
-<g><circle cx="-10" cy="330" r="17" fill="#B8401C"/><text x="-10" y="336" fill="#FFFFFF">13</text></g>
-<g><circle cx="330" cy="520" r="17" fill="#B8401C"/><text x="330" y="526" fill="#FFFFFF">14</text></g>
-</g>
+<g class="pt" data-n="1" data-name="Cuadro" role="button" tabindex="0" aria-label="1. Cuadro"><circle class="ring" cx="445" cy="146" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="445" y1="30" x2="445" y2="146" stroke="#B8401C" stroke-width="2"/><circle cx="445" cy="146" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="445" cy="30" r="17" fill="#B8401C"/><text x="445" y="36" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">1</text></g>
+<g class="pt" data-n="2" data-name="Horquilla" role="button" tabindex="0" aria-label="2. Horquilla"><circle class="ring" cx="597" cy="270" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="800" y1="230" x2="597" y2="270" stroke="#B8401C" stroke-width="2"/><circle cx="597" cy="270" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="800" cy="230" r="17" fill="#B8401C"/><text x="800" y="236" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">2</text></g>
+<g class="pt" data-n="3" data-name="Manubrio" role="button" tabindex="0" aria-label="3. Manubrio"><circle class="ring" cx="662" cy="160" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="800" y1="130" x2="662" y2="160" stroke="#B8401C" stroke-width="2"/><circle cx="662" cy="160" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="800" cy="130" r="17" fill="#B8401C"/><text x="800" y="136" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">3</text></g>
+<g class="pt" data-n="4" data-name="Potencia" role="button" tabindex="0" aria-label="4. Potencia"><circle class="ring" cx="585" cy="126" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="560" y1="30" x2="585" y2="126" stroke="#B8401C" stroke-width="2"/><circle cx="585" cy="126" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="560" cy="30" r="17" fill="#B8401C"/><text x="560" y="36" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">4</text></g>
+<g class="pt" data-n="5" data-name="Manillas" role="button" tabindex="0" aria-label="5. Manillas"><circle class="ring" cx="650" cy="124" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="670" y1="30" x2="650" y2="124" stroke="#B8401C" stroke-width="2"/><circle cx="650" cy="124" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="670" cy="30" r="17" fill="#B8401C"/><text x="670" y="36" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">5</text></g>
+<g class="pt" data-n="6" data-name="Sillín" role="button" tabindex="0" aria-label="6. Sillín"><circle class="ring" cx="322" cy="92" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="322" y1="30" x2="322" y2="92" stroke="#B8401C" stroke-width="2"/><circle cx="322" cy="92" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="322" cy="30" r="17" fill="#B8401C"/><text x="322" y="36" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">6</text></g>
+<g class="pt" data-n="7" data-name="Tija" role="button" tabindex="0" aria-label="7. Tija"><circle class="ring" cx="325" cy="128" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="225" y1="60" x2="325" y2="128" stroke="#B8401C" stroke-width="2"/><circle cx="325" cy="128" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="225" cy="60" r="17" fill="#B8401C"/><text x="225" y="66" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">7</text></g>
+<g class="pt" data-n="8" data-name="Bielas y platos" role="button" tabindex="0" aria-label="8. Bielas y platos"><circle class="ring" cx="400" cy="393" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="440" y1="520" x2="400" y2="393" stroke="#B8401C" stroke-width="2"/><circle cx="400" cy="393" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="440" cy="520" r="17" fill="#B8401C"/><text x="440" y="526" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">8</text></g>
+<g class="pt" data-n="9" data-name="Cassette" role="button" tabindex="0" aria-label="9. Cassette"><circle class="ring" cx="190" cy="330" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="110" y1="520" x2="190" y2="330" stroke="#B8401C" stroke-width="2"/><circle cx="190" cy="330" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="110" cy="520" r="17" fill="#B8401C"/><text x="110" y="526" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">9</text></g>
+<g class="pt" data-n="10" data-name="Cambio trasero" role="button" tabindex="0" aria-label="10. Cambio trasero"><circle class="ring" cx="206" cy="385" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="240" y1="520" x2="206" y2="385" stroke="#B8401C" stroke-width="2"/><circle cx="206" cy="385" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="240" cy="520" r="17" fill="#B8401C"/><text x="240" y="526" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">10</text></g>
+<g class="pt" data-n="11" data-name="Freno de disco" role="button" tabindex="0" aria-label="11. Freno de disco"><circle class="ring" cx="634" cy="322" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="800" y1="330" x2="634" y2="322" stroke="#B8401C" stroke-width="2"/><circle cx="634" cy="322" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="800" cy="330" r="17" fill="#B8401C"/><text x="800" y="336" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">11</text></g>
+<g class="pt" data-n="12" data-name="Llanta" role="button" tabindex="0" aria-label="12. Llanta"><circle class="ring" cx="719" cy="370" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="800" y1="430" x2="719" y2="370" stroke="#B8401C" stroke-width="2"/><circle cx="719" cy="370" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="800" cy="430" r="17" fill="#B8401C"/><text x="800" y="436" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">12</text></g>
+<g class="pt" data-n="13" data-name="Cubierta" role="button" tabindex="0" aria-label="13. Cubierta"><circle class="ring" cx="58" cy="330" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="-10" y1="330" x2="58" y2="330" stroke="#B8401C" stroke-width="2"/><circle cx="58" cy="330" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="-10" cy="330" r="17" fill="#B8401C"/><text x="-10" y="336" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">13</text></g>
+<g class="pt" data-n="14" data-name="Pedalier" role="button" tabindex="0" aria-label="14. Pedalier"><circle class="ring" cx="370" cy="340" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="330" y1="520" x2="370" y2="340" stroke="#B8401C" stroke-width="2"/><circle cx="370" cy="340" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="330" cy="520" r="17" fill="#B8401C"/><text x="330" y="526" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">14</text></g>
 </svg>
+<div id="etq" aria-live="polite">Toca un número o un botón "Ver en la bici"</div>
 </figure>
 <ol style="flex: 1 1 300px; margin: 0; padding-left: 26px; display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 7px; font-size: 16px; line-height: 1.4">
 <li><b>Cuadro</b> (marco)</li>
@@ -107,10 +113,10 @@ a{color:#B8401C}a:hover{color:#8E2F12}
 <h2 class="h2"><span class="n">A</span>Estructura: cuadro y horquilla</h2>
 <p class="sub">El "esqueleto". Define el peso, la rigidez y cómo se siente la bici.</p>
 <div class="g">
-<div class="c"><div class="t">Cuadro <span class="a">(marco)</span></div><div class="v">Carbono · aprobado UCI · cableado interno</div><p>La pieza principal: todo se monta sobre él. "UCI" significa que está homologado para competir. Los cables van por dentro, así que se ve limpio.</p></div>
-<div class="c"><div class="t">Horquilla</div><div class="v">Carbono · cónica 1-1/8" a 1-1/2"</div><p>Sostiene la rueda delantera y gira con el manubrio. "Cónica" (tapered) = más gruesa abajo, para más rigidez y precisión al doblar.</p></div>
-<div class="c"><div class="t">Pedalier <span class="a">(caja de pedalier, BB)</span></div><div class="v">Pressfit BB86</div><p>Los rodamientos donde giran las bielas. "Pressfit" va a presión, sin rosca. Si algún día cruje al pedalear, suele ser aquí.</p></div>
-<div class="c"><div class="t">Ejes pasantes <span class="a">(thru axle)</span></div><div class="v">12×100 mm adelante · 12×142 mm atrás</div><p>Ejes de 12 mm que atraviesan el buje y se atornillan al cuadro. Más firmes que el cierre rápido antiguo. Para sacar la rueda, se desatornillan.</p></div>
+<div class="c"><div class="t">Cuadro <span class="a">(marco)</span></div><div class="v">Carbono · aprobado UCI · cableado interno</div><p>La pieza principal: todo se monta sobre él. "UCI" significa que está homologado para competir. Los cables van por dentro, así que se ve limpio.</p><button class="ver" data-parts="1" data-name="Cuadro">Ver en la bici →</button></div>
+<div class="c"><div class="t">Horquilla</div><div class="v">Carbono · cónica 1-1/8" a 1-1/2"</div><p>Sostiene la rueda delantera y gira con el manubrio. "Cónica" (tapered) = más gruesa abajo, para más rigidez y precisión al doblar.</p><button class="ver" data-parts="2" data-name="Horquilla">Ver en la bici →</button></div>
+<div class="c"><div class="t">Pedalier <span class="a">(caja de pedalier, BB)</span></div><div class="v">Pressfit BB86</div><p>Los rodamientos donde giran las bielas. "Pressfit" va a presión, sin rosca. Si algún día cruje al pedalear, suele ser aquí.</p><button class="ver" data-parts="14" data-name="Pedalier">Ver en la bici →</button></div>
+<div class="c"><div class="t">Ejes pasantes <span class="a">(thru axle)</span></div><div class="v">12×100 mm adelante · 12×142 mm atrás</div><p>Ejes de 12 mm que atraviesan el buje y se atornillan al cuadro. Más firmes que el cierre rápido antiguo. Para sacar la rueda, se desatornillan.</p><button class="ver" data-parts="9,11" data-name="Ejes pasantes">Ver en la bici →</button></div>
 </div>
 </section>
 
@@ -118,12 +124,12 @@ a{color:#B8401C}a:hover{color:#8E2F12}
 <h2 class="h2"><span class="n">B</span>Transmisión: lo que te hace avanzar</h2>
 <p class="sub">Todo lo que lleva tu fuerza de los pedales a la rueda trasera. Al conjunto Shimano se le llama "grupo".</p>
 <div class="g">
-<div class="c"><div class="t">Grupo</div><div class="v">Shimano 105 Di2 · 12 velocidades</div><p>"Di2" = cambios <b>electrónicos</b>: aprietas un botón y un motor mueve la cadena. Cambios precisos, sin cables que se estiren. Tiene batería: cárgala.</p></div>
-<div class="c"><div class="t">Bielas</div><div class="v">Shimano 105 FC-R7100</div><p>Los brazos donde van los pedales. Unen los pedales con los platos.</p></div>
-<div class="c"><div class="t">Platos <span class="a">(volante)</span></div><div class="v">50/34 dientes · "compact"</div><p>Los dos discos dentados de adelante. El grande (50) es para ir rápido en plano; el chico (34) para subir.</p></div>
-<div class="c"><div class="t">Cassette <span class="a">(piñones)</span></div><div class="v">Shimano 105 CS-R7101 · 11-34</div><p>Los 12 piñones de atrás. El de 11 dientes es el más duro; el de 34, el más liviano. Un 34 atrás es muy cómodo para subidas largas.</p></div>
-<div class="c"><div class="t">Cambio trasero y desviador</div><div class="v">Di2 electrónicos</div><p>El <b>cambio trasero</b> mueve la cadena entre piñones; el <b>desviador delantero</b>, entre los platos.</p></div>
-<div class="c"><div class="t">Manillas <span class="a">(STI / shifters)</span></div><div class="v">105 Di2</div><p>Donde apoyas las manos. La palanca frena; los botones cambian. La parte de goma donde te apoyas se llama "capuchón" (hoods).</p></div>
+<div class="c"><div class="t">Grupo</div><div class="v">Shimano 105 Di2 · 12 velocidades</div><p>"Di2" = cambios <b>electrónicos</b>: aprietas un botón y un motor mueve la cadena. Cambios precisos, sin cables que se estiren. Tiene batería: cárgala.</p><button class="ver" data-parts="5,8,9,10" data-name="Grupo">Ver en la bici →</button></div>
+<div class="c"><div class="t">Bielas</div><div class="v">Shimano 105 FC-R7100</div><p>Los brazos donde van los pedales. Unen los pedales con los platos.</p><button class="ver" data-parts="8" data-name="Bielas">Ver en la bici →</button></div>
+<div class="c"><div class="t">Platos <span class="a">(volante)</span></div><div class="v">50/34 dientes · "compact"</div><p>Los dos discos dentados de adelante. El grande (50) es para ir rápido en plano; el chico (34) para subir.</p><button class="ver" data-parts="8" data-name="Platos">Ver en la bici →</button></div>
+<div class="c"><div class="t">Cassette <span class="a">(piñones)</span></div><div class="v">Shimano 105 CS-R7101 · 11-34</div><p>Los 12 piñones de atrás. El de 11 dientes es el más duro; el de 34, el más liviano. Un 34 atrás es muy cómodo para subidas largas.</p><button class="ver" data-parts="9" data-name="Cassette">Ver en la bici →</button></div>
+<div class="c"><div class="t">Cambio trasero y desviador</div><div class="v">Di2 electrónicos</div><p>El <b>cambio trasero</b> mueve la cadena entre piñones; el <b>desviador delantero</b>, entre los platos.</p><button class="ver" data-parts="10" data-name="Cambio trasero y desviador">Ver en la bici →</button></div>
+<div class="c"><div class="t">Manillas <span class="a">(STI / shifters)</span></div><div class="v">105 Di2</div><p>Donde apoyas las manos. La palanca frena; los botones cambian. La parte de goma donde te apoyas se llama "capuchón" (hoods).</p><button class="ver" data-parts="5" data-name="Manillas">Ver en la bici →</button></div>
 </div>
 </section>
 
@@ -131,10 +137,10 @@ a{color:#B8401C}a:hover{color:#8E2F12}
 <h2 class="h2"><span class="n">C</span>Ruedas y frenos</h2>
 <p class="sub">Una rueda = buje (centro) + rayos + llanta (aro) + cubierta.</p>
 <div class="g">
-<div class="c"><div class="t">Frenos de disco hidráulicos</div><div class="v">Shimano 105</div><p>Frenan sobre un disco metálico en el buje, con líquido en vez de cable. Frenan fuerte con poco esfuerzo y funcionan igual con lluvia.</p></div>
-<div class="c"><div class="t">Bujes <span class="a">(mazas)</span></div><div class="v">Aluminio · 24 rayos</div><p>El centro de la rueda, donde están los rodamientos y se monta el disco de freno.</p></div>
-<div class="c"><div class="t">Llantas <span class="a">(aros)</span></div><div class="v">Aluminio doble pared · perfil 30 mm</div><p>"Doble pared" = más resistente. "Perfil 30 mm" es la altura del aro: algo más aerodinámico que uno plano.</p></div>
-<div class="c"><div class="t">Cubiertas <span class="a">(neumáticos)</span></div><div class="v">Schwalbe One Addix TLE · 700×30C</div><p>700 = medida de rueda de ruta; 30 = ancho en mm, cómodo y con buen agarre. "TLE" = preparadas para <b>tubeless</b> (sin cámara). Revisa si vienen con cámara o sin.</p></div>
+<div class="c"><div class="t">Frenos de disco hidráulicos</div><div class="v">Shimano 105</div><p>Frenan sobre un disco metálico en el buje, con líquido en vez de cable. Frenan fuerte con poco esfuerzo y funcionan igual con lluvia.</p><button class="ver" data-parts="11" data-name="Frenos de disco hidráulicos">Ver en la bici →</button></div>
+<div class="c"><div class="t">Bujes <span class="a">(mazas)</span></div><div class="v">Aluminio · 24 rayos</div><p>El centro de la rueda, donde están los rodamientos y se monta el disco de freno.</p><button class="ver" data-parts="9,11" data-name="Bujes">Ver en la bici →</button></div>
+<div class="c"><div class="t">Llantas <span class="a">(aros)</span></div><div class="v">Aluminio doble pared · perfil 30 mm</div><p>"Doble pared" = más resistente. "Perfil 30 mm" es la altura del aro: algo más aerodinámico que uno plano.</p><button class="ver" data-parts="12" data-name="Llantas">Ver en la bici →</button></div>
+<div class="c"><div class="t">Cubiertas <span class="a">(neumáticos)</span></div><div class="v">Schwalbe One Addix TLE · 700×30C</div><p>700 = medida de rueda de ruta; 30 = ancho en mm, cómodo y con buen agarre. "TLE" = preparadas para <b>tubeless</b> (sin cámara). Revisa si vienen con cámara o sin.</p><button class="ver" data-parts="13" data-name="Cubiertas">Ver en la bici →</button></div>
 </div>
 </section>
 
@@ -142,11 +148,11 @@ a{color:#B8401C}a:hover{color:#8E2F12}
 <h2 class="h2"><span class="n">D</span>Puesto de mando: dónde te apoyas</h2>
 <p class="sub">Los "puntos de contacto". Ajustarlos bien es lo que hace cómoda la bici.</p>
 <div class="g">
-<div class="c"><div class="t">Manubrio <span class="a">(manillar)</span></div><div class="v">Polygon Expert · 400 mm (M/L) · 31,8 mm</div><p>Manubrio "de curva" (drop). 31,8 mm es el diámetro central: es el que pides al comprar soportes de reloj, luz o celular.</p></div>
-<div class="c"><div class="t">Potencia <span class="a">(tee, stem)</span></div><div class="v">110 mm (M/L) · 7°</div><p>Une el manubrio con la horquilla. Más larga = posición más estirada y aerodinámica.</p></div>
-<div class="c"><div class="t">Sillín</div><div class="v">Link Flux 2 · rieles CrMo 7 mm</div><p>Los "rieles" son las barras de abajo que lo sujetan a la tija. Desde ahí se ajusta adelante y atrás.</p></div>
-<div class="c"><div class="t">Tija <span class="a">(tubo de sillín)</span></div><div class="v">Polygon Expert · 27,2 × 350 mm</div><p>El tubo que regula la altura del sillín. 27,2 mm es una medida estándar y cómoda: absorbe algo de vibración.</p></div>
-<div class="c" style="border-color: #E9B8A3; background: #FFF6F1"><div class="t">Pedales</div><div class="v">No vienen incluidos</div><p>Hay que comprarlos aparte: de plataforma o "automáticos" (clip), que se enganchan a zapatillas especiales.</p></div>
+<div class="c"><div class="t">Manubrio <span class="a">(manillar)</span></div><div class="v">Polygon Expert · 400 mm (M/L) · 31,8 mm</div><p>Manubrio "de curva" (drop). 31,8 mm es el diámetro central: es el que pides al comprar soportes de reloj, luz o celular.</p><button class="ver" data-parts="3" data-name="Manubrio">Ver en la bici →</button></div>
+<div class="c"><div class="t">Potencia <span class="a">(tee, stem)</span></div><div class="v">110 mm (M/L) · 7°</div><p>Une el manubrio con la horquilla. Más larga = posición más estirada y aerodinámica.</p><button class="ver" data-parts="4" data-name="Potencia">Ver en la bici →</button></div>
+<div class="c"><div class="t">Sillín</div><div class="v">Link Flux 2 · rieles CrMo 7 mm</div><p>Los "rieles" son las barras de abajo que lo sujetan a la tija. Desde ahí se ajusta adelante y atrás.</p><button class="ver" data-parts="6" data-name="Sillín">Ver en la bici →</button></div>
+<div class="c"><div class="t">Tija <span class="a">(tubo de sillín)</span></div><div class="v">Polygon Expert · 27,2 × 350 mm</div><p>El tubo que regula la altura del sillín. 27,2 mm es una medida estándar y cómoda: absorbe algo de vibración.</p><button class="ver" data-parts="7" data-name="Tija">Ver en la bici →</button></div>
+<div class="c" style="border-color: #E9B8A3; background: #FFF6F1"><div class="t">Pedales</div><div class="v">No vienen incluidos</div><p>Hay que comprarlos aparte: de plataforma o "automáticos" (clip), que se enganchan a zapatillas especiales.</p><button class="ver" data-parts="8" data-name="Pedales">Ver en la bici →</button></div>
 </div>
 </section>
 
@@ -172,5 +178,24 @@ a{color:#B8401C}a:hover{color:#8E2F12}
 </section>
 
 </div>
+<button id="volver" type="button">← Volver a la explicación</button>
+<script>
+(function(){
+var mapa=document.getElementById('mapa'),etq=document.getElementById('etq'),volver=document.getElementById('volver'),pts=[].slice.call(document.querySelectorAll('.pt')),origen=null;
+function show(parts,name){
+  mapa.classList.add('on');
+  pts.forEach(function(p){p.classList.toggle('sel',parts.indexOf(p.getAttribute('data-n'))>-1)});
+  etq.textContent=name;
+}
+document.querySelectorAll('.ver').forEach(function(b){b.addEventListener('click',function(){
+  origen=b.closest('.c');show(b.getAttribute('data-parts').split(','),b.getAttribute('data-name'));
+  mapa.scrollIntoView({behavior:'smooth',block:'center'});
+  volver.textContent='← Volver a '+b.getAttribute('data-name');volver.style.display='block';
+})});
+pts.forEach(function(p){function act(){origen=null;volver.style.display='none';show([p.getAttribute('data-n')],p.getAttribute('data-n')+'. '+p.getAttribute('data-name'))}
+  p.addEventListener('click',act);p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});
+volver.addEventListener('click',function(){if(origen){origen.scrollIntoView({behavior:'smooth',block:'center'});origen.classList.add('flash');setTimeout(function(){origen.classList.remove('flash')},1500)}volver.style.display='none'});
+})();
+</script>
 </body>
 </html>
