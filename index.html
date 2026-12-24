@@ -1,272 +1,407 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi Strattos</title>
+<meta name="description" content="Mi Polygon Strattos 7 Di2 en 3D: explorarla, desarmarla pieza por pieza y lavarla paso a paso.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mi Strattos">
-<meta name="theme-color" content="#16202B">
+<meta name="theme-color" content="#bdb5ae">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F4F3EF}
-a{color:#B8401C}a:hover{color:#8E2F12}
-.c{background:#FFFFFF;border:1px solid #E2E0D8;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
-.t{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;color:#16202B}
-.a{font-weight:500;color:#5E6773;font-size:15px}
-.v{font-size:14px;font-weight:600;color:#B8401C}
-.c p{margin:0;font-size:15px;line-height:1.5;color:#3A4450}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.h2{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:#16202B;margin:0;display:flex;align-items:center;gap:12px}
-.n{width:36px;height:36px;border-radius:50%;background:#16202B;color:#FFFFFF;font-size:17px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.sub{margin:0;font-size:16px;color:#5E6773;line-height:1.5}
-.ver{align-self:flex-start;margin-top:6px;border:1px solid #16202B;background:#FFFFFF;color:#16202B;font:600 14px Inter,sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
-.ver:active{background:#16202B;color:#FFFFFF}
-.pt{cursor:pointer;transition:opacity .25s}.pt .ring{opacity:0}
-#mapa.on .pt{opacity:.18}#mapa.on .pt.sel{opacity:1}#mapa.on .pt.sel .ring{opacity:1;animation:pl 1.2s ease-in-out infinite}
-.pt .ring{transform-box:fill-box;transform-origin:center}
-@keyframes pl{0%,100%{transform:scale(.8)}50%{transform:scale(1.35)}}
-#etq{text-align:center;font:600 16px Inter,sans-serif;color:#5E6773;padding:8px 0 2px}#mapa.on #etq{color:#B8401C}
-#volver{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:#16202B;color:#FFFFFF;border:0;border-radius:999px;padding:14px 20px;font:600 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none;z-index:9;min-height:44px}
-.flash{box-shadow:0 0 0 3px #E8693F}
-.mh{margin:6px 0 0;font:700 21px 'Space Grotesk',sans-serif;color:#16202B}
-.ml{margin:2px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5;color:#3A4450}
-.qh{margin-top:6px;font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#16202B}
-.tl{border-left:4px solid #B8401C}
-.acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.acc .ver{margin-top:0}
-.ver.foto{border-color:#B8401C;color:#B8401C}
-#modal{position:fixed;inset:0;background:rgba(10,15,22,.88);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
-#modal.on{display:flex}#mbox{background:#FFFFFF;border-radius:16px;max-width:720px;width:100%;overflow:hidden}
-#mimg{display:block;width:100%;max-height:62vh;object-fit:contain;background:#F4F3EF;min-height:180px}
-#mcap{padding:14px 16px 4px;font:600 18px 'Space Grotesk',sans-serif;color:#16202B}
-#mcred{padding:0 16px 14px;font:13px Inter,sans-serif;color:#5E6773}#mcred a{color:#B8401C}
-#mclose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#FFFFFF;font:700 22px Inter,sans-serif;color:#16202B}
+:root{color-scheme:light;--ink:#1f1a17;--soft:#4f463f;--acc:#8f3a18;--panel:#f6f3f0;--line:#1f1a1726}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#bdb5ae;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-3px}
+#txt{position:fixed;left:0;top:0;padding:20px 24px;pointer-events:none;width:min(390px,100vw);transition:opacity .35s}
+h1,#txt h2{font:700 clamp(26px,4.2vw,42px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+#txt h2{font-size:clamp(24px,3.2vw,36px)}
+#txt p{margin:8px 0 0;color:var(--soft);font-weight:500;text-wrap:pretty}
+#modos{position:fixed;right:24px;top:20px;display:flex;gap:4px;background:var(--panel);border-radius:13px;padding:4px;z-index:3}
+#modos button{background:none;height:40px;border-radius:9px}#modos button:hover{background:#1f1a170d}#modos button[aria-pressed=true]{background:var(--ink)}
+[hidden]{display:none!important}
+footer{position:fixed;left:0;right:0;bottom:0;padding:12px 24px 18px;display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;pointer-events:none}
+footer>*{pointer-events:auto}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:100%;scrollbar-width:none;padding:3px}
+button{font:500 15px/1 Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:0;border-radius:10px;height:44px;padding:0 15px;cursor:pointer;flex:none}
+button:hover{background:#fff}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.act{display:flex;gap:14px;align-items:center;padding:3px}
+label{background:var(--panel);border-radius:10px;padding:0 14px;height:44px;display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px}
+input[type=range]{width:110px;height:44px;margin:0;accent-color:var(--ink)}
+#info{position:fixed;z-index:4;right:24px;top:84px;width:min(344px,calc(100vw - 32px));max-height:calc(100dvh - 222px);background:var(--panel);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+#ficha{overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 16px}
+#info h2{font:600 22px/1.15 'Space Grotesk',sans-serif;margin:0 40px 4px 0;outline:0}
+#info h3{font:600 16px/1.2 'Space Grotesk',sans-serif;margin:18px 0 6px}
+#info .sub{display:block;font-weight:600;color:var(--acc);font-size:15px}
+#info p{margin:8px 0 12px;font-size:16px;color:var(--soft)}
+#info .fu{margin:14px 0 0;font-size:14px}#info a{color:var(--acc)}
+#cerrar{position:absolute;right:6px;top:6px;width:44px;padding:0;background:var(--panel);font-size:22px;z-index:1}
+#nav3{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);font-weight:500}#nav3 button{background:#e6e0da;width:52px;padding:0;font-size:20px}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;font-weight:500;text-align:center;padding:20px}
+#load i{display:block;width:220px;height:4px;border-radius:2px;background:#1f1a1733;overflow:hidden}
+#load i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--ink)}
+/* despiece */
+#linea{flex:1 1 100%;display:flex;gap:10px;align-items:center;max-width:860px;margin:0 auto}
+#linea button{width:44px;padding:0;font-size:20px}
+#linea label{flex:1;padding:0 16px}#linea input{width:100%}
+#lab{position:fixed;inset:0;pointer-events:none;transition:opacity .25s}
+#lab svg{position:absolute;inset:0;width:100%;height:100%}
+#lab path{fill:none;stroke:#1f1a17;stroke-opacity:.45;stroke-width:1}#lab circle{fill:var(--ink)}
+#lab button{position:absolute;left:0;top:0;height:26px;padding:0 9px;border-radius:7px;font-size:14px;pointer-events:auto;white-space:nowrap;background:#f6f3f0e8}
+#lab button[aria-pressed=true]{background:var(--ink)}#lab button.n{width:26px;padding:0;border-radius:13px;font-size:13px;font-weight:600;background:var(--ink);color:#fff}
+#lab button.n[aria-pressed=true]{background:var(--acc)}
+#lista{display:none;gap:6px;overflow-x:auto;scrollbar-width:none;width:100%;padding:3px}
+#lista button{height:40px;font-size:14px;padding:0 12px}#lista b{color:var(--acc);margin-right:5px}#lista button[aria-pressed=true] b{color:inherit}
+/* limpieza */
+#paso{position:fixed;right:24px;top:84px;bottom:24px;width:min(400px,calc(100vw - 32px));background:var(--panel);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+#cuerpo{overflow-y:auto;padding:20px 20px 8px;flex:1;overscroll-behavior:contain}
+#cuerpo h2{font:700 27px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.01em;margin:2px 0 6px;outline:0}
+#cuerpo h3{font:600 18px/1.2 'Space Grotesk',sans-serif;margin:22px 0 4px}
+#cuerpo .m{margin:0;color:var(--soft);font-weight:500;font-size:15px}
+#cuerpo .u{margin:12px 0 0;font-weight:600;color:var(--acc)}
+#cuerpo ul{list-style:none;margin:12px 0 0;padding:0}
+#cuerpo li label{background:none;height:auto;min-height:44px;padding:9px 0;align-items:flex-start;font-weight:400;font-size:16px;line-height:1.4;border-radius:0;border-top:1px solid var(--line);cursor:pointer}
+#cuerpo li input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ink)}
+#cuerpo li input:checked+span{color:var(--soft);text-decoration:line-through;text-decoration-color:#4f463f88}
+.nota{background:#f3ded3;border-radius:10px;padding:11px 14px;margin:16px 0 12px}.nota b{display:block}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}dt{font-weight:600}dd{margin:0;color:var(--soft)}
+#cuerpo .foto{flex:none;width:60px;height:60px;border-radius:9px;background:#f7f7f7 url(productos.jpg) 0 50%/auto 100%;display:block}
+.fotos{display:flex;gap:8px;margin:14px 0 2px;flex-wrap:wrap}dl .cf{grid-template-columns:60px minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+#nav2{display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line);align-items:center}
+#nav2 button{background:#e6e0da}#nav2 #sig{background:var(--ink);color:#fff;flex:1}#nav2 button:disabled{opacity:.4;cursor:default}
+#avance{height:4px;background:#1f1a171f;flex:none}#avance i{display:block;height:100%;background:var(--acc);transition:width .3s}
+@media(max-width:760px){#txt{padding:76px 16px 0}#txt p{font-size:15px}
+#modos{left:12px;right:12px;top:12px}#modos button{flex:1;padding:0 6px}
+footer{padding:8px 13px 14px;gap:4px}.act{width:100%;justify-content:space-between}#info{top:auto;bottom:0;right:0;left:0;width:auto;max-height:46dvh;border-radius:18px 18px 0 0}#ficha{padding:16px 18px 12px}#nav3{padding:8px 14px 12px}
+.des #lista{display:flex}
+#paso{left:0;right:0;bottom:0;top:auto;width:auto;height:56%;border-radius:18px 18px 0 0}#cuerpo{padding:16px 18px 6px}#nav2{padding:10px 14px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}</style>
 </head>
 <body>
-<div style="font-family: Inter, sans-serif; color: #16202B; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 48px 24px 64px; display: flex; flex-direction: column; gap: 48px">
+<canvas id="c" tabindex="0" aria-label="Modelo 3D de la bicicleta. Arrastra para girar, pellizca o usa la rueda para acercar."></canvas>
+<div id="lab" aria-hidden="true" hidden><svg></svg></div>
+<header id="txt"><h1>Polygon Strattos 7 Di2</h1><p>Smoke Brown Gloss, talla S. Toca una parte para ver qué es.</p></header>
+<div id="modos" role="group" aria-label="Modo" hidden><button data-m="explorar">Explorar</button><button data-m="desarmar">Desarmar</button><button data-m="limpieza">Limpieza</button></div>
+<aside id="info" aria-label="Ficha de la pieza" hidden><button id="cerrar" aria-label="Cerrar">×</button><div id="ficha"></div><div id="nav3"><button id="fant" aria-label="Pieza anterior">←</button><span></span><button id="fsig" aria-label="Pieza siguiente">→</button></div></aside>
+<footer id="pie1" hidden>
+<nav id="vistas" aria-label="Vistas"></nav>
+<div class="act"><button id="ped" aria-pressed="false">Pedalear</button><label for="man">Manubrio <input id="man" type="range" min="-35" max="35" value="0"></label></div>
+</footer>
+<footer id="pie2" class="des" hidden>
+<div id="lista" role="group" aria-label="Piezas a la vista"></div>
+<div id="linea"><button id="ant" aria-label="Capítulo anterior">←</button><label for="tiempo"><input id="tiempo" type="range" min="0" value="0" step="0.001" aria-label="Desarmar y recorrer las piezas"></label><button id="sigc" aria-label="Capítulo siguiente">→</button></div>
+</footer>
+<section id="paso" aria-label="Limpieza paso a paso" hidden><div id="avance"><i></i></div><div id="cuerpo"></div><div id="nav2"><button id="prev">Anterior</button><button id="sig">Siguiente</button></div></section>
+<div id="load"><span>Cargando la bici…</span><i></i></div>
+<script type="module">
+import * as T from './three.bundle.js';
+import {GRUPOS,PIEZAS,CAPITULOS} from './despiece.js';
+import {PASOS,FOTOS} from './limpieza.js';
+import {FUENTES,CONJ,ficha} from './fichas.js';
+const $=q=>document.querySelector(q), rad=T.MathUtils.degToRad, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-<header style="background: #16202B; color: #FFFFFF; border-radius: 20px; padding: 36px 32px; display: flex; flex-direction: column; gap: 18px">
-<div style="font-size: 13px; letter-spacing: 0.14em; font-weight: 600; color: #F2A07B">MI BICICLETA DE RUTA · GUÍA DE PARTES</div>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; line-height: 1.05; font-weight: 700">Polygon Strattos S7X</h1>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9D1DA; max-width: 760px">Qué trae, cómo se llama cada parte y cómo describirla sin sonar novato.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<span style="background: #26323F; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600">Cuadro y horquilla de carbono</span>
-<span style="background: #26323F; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600">Shimano 105 Di2 · 12 velocidades</span>
-<span style="background: #26323F; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600">Frenos de disco hidráulicos</span>
-<span style="background: #26323F; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600">Cubiertas 700×30C</span>
-<span style="background: #26323F; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600">8,9 kg</span>
-</div>
-</header>
+// Ficha de cada parte. La clave es el prefijo del nombre del nodo en strattos.glb.
+const PARTES={
+cuadro:['Cuadro','Carbono, talla S','Stack 544,3 mm, reach 369 mm, vainas de 415 mm. Cableado interno.'],
+horquilla:['Horquilla','Carbono, cónica 1-1/8" a 1-1/2"','Sostiene la rueda delantera y gira con el manubrio.'],
+ejes:['Eje pasante','12×100 mm adelante, 12×142 mm atrás','Se desatornilla para sacar la rueda.'],
+cubierta:['Cubierta','Schwalbe One Addix, 700×30C','Preparada para tubeless (TLE).'],
+llanta:['Llanta y rayos','Aluminio, perfil 30 mm, 24 rayos','Doble pared, preparada para tubeless.'],
+rotor:['Disco de freno','Shimano SM-RT54, 160 mm','No lo toques con los dedos: la grasa reduce el frenado.'],
+buje:['Maza (buje)','Aluminio, 24 rayos','El centro de la rueda, donde están los rodamientos.'],
+cassette:['Cassette','Shimano 105 CS-R7101, 11-34','12 piñones: 11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30 y 34 dientes.'],
+pedalier:['Pedalier','Pressfit BB86','Los rodamientos donde giran las bielas.'],
+bielas:['Bielas','Shimano 105 FC-R7100, 165 mm','Transmiten tu fuerza a los platos. Los pedales se compran aparte.'],
+platos:['Platos','50/34 dientes','El grande para plano, el chico para subir.'],
+rueda:['Rueda','Cubierta, cámara, llanta, rayos, maza y disco','Se saca con el eje pasante. Los capítulos siguientes muestran sus piezas una por una.'],
+fusible:['Fusible del cambio','SRAM UDH','Une el cambio con el cuadro. En un golpe se dobla o se rompe para salvarlos.'],
+cuna:['Cuña de la tija','Interna, por delante de la tija','Aprieta la tija por dentro del cuadro. Reemplaza a la abrazadera de afuera.'],
+cadena:['Cadena','Shimano 12 velocidades','Límpiala y lubrícala cada 150 a 300 km.'],
+cambio:['Cambio trasero','Shimano 105 Di2 RD-R7150','Electrónico. Aquí está el puerto para cargar la batería.'],
+desviador:['Desviador','Shimano 105 Di2 FD-R7150','Mueve la cadena entre los dos platos.'],
+freno:['Cáliper de freno','Shimano 105 BR-R7170, flat mount','Hidráulico: aprieta las pastillas contra el disco.'],
+manillas:['Manillas','Shimano 105 Di2 ST-R7170','La palanca frena, los botones cambian.'],
+potencia:['Potencia (tee)','100 mm, 7°','Une el manubrio con la horquilla.'],
+manubrio:['Manubrio','Polygon Expert, 380 mm','Abrazadera de 31,8 mm.'],
+tija:['Tija','Polygon Expert, 27,2 × 350 mm','Regula la altura del sillín.'],
+camara:['Cámara','Butilo, 700C con válvula','Guarda el aire dentro de la cubierta.'],
+direccion:['Dirección','Integrada, rodamientos sellados','Deja girar la horquilla dentro del cuadro sin juego.'],
+cinta:['Cinta de manubrio','Con topes en las puntas','Se cambia cuando se gasta o se ensucia; una vez al año está bien.'],
+bateria:['Batería Di2','Shimano BT-DN300, dentro de la tija','Alimenta los dos cambios. Se carga desde el puerto del cambio trasero.'],
+cables:['Cable Di2','Interno','Lleva energía y señal desde la batería.'],
+manguera:['Manguera de freno','Hidráulica, con aceite mineral','Lleva la presión de la palanca a la pinza.'],
+sillin:['Sillín','Polygon / Link','Se ajusta adelante y atrás por los rieles.']};
+// Vistas: posición de cámara y punto de mira, en metros (origen en el eje pedalier, x hacia adelante, y arriba, z lado transmisión)
+const VISTAS={Completa:[[1.3,.6,2.5],[.09,.19,0]],Lateral:[[.09,.24,3.0],[.09,.19,0]],Transmisión:[[-.02,.2,.95],[-.19,.05,.03]],'Cambio Di2':[[-.52,.05,.47],[-.4,-.02,.08]],Cockpit:[[.97,.94,.62],[.44,.55,0]],Frenos:[[1.0,.24,-.52],[.57,.1,-.03]],Sillín:[[-.74,.97,.6],[-.17,.61,0]]};
 
-<section style="display: flex; flex-direction: column; gap: 18px">
-<h2 class="h2">Mapa de la bici</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
-<figure id="mapa" style="margin: 0; position: relative; flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 18px; padding: 16px">
-<svg viewBox="-40 0 880 560" role="img" aria-label="Dibujo de bicicleta de ruta con sus partes numeradas" style="width: 100%; height: auto; display: block">
-<g fill="none" stroke="#9AA3AD" stroke-width="10"><circle cx="190" cy="330" r="132"/><circle cx="610" cy="330" r="132"/></g>
-<g fill="none" stroke="#D8DCE0" stroke-width="5"><circle cx="190" cy="330" r="116"/><circle cx="610" cy="330" r="116"/></g>
-<g fill="none" stroke="#5E6773" stroke-width="3"><circle cx="190" cy="330" r="26"/><circle cx="610" cy="330" r="26"/><circle cx="370" cy="340" r="40"/><circle cx="190" cy="330" r="18"/></g>
-<g stroke="#16202B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="M370 340 L330 150 L560 140 Z"/><path d="M370 340 L580 205"/><path d="M370 340 L190 330 L332 165"/><path d="M560 138 L580 205"/>
-</g>
-<path d="M580 205 L610 330" stroke="#16202B" stroke-width="10" stroke-linecap="round"/>
-<path d="M330 150 L320 100" stroke="#5E6773" stroke-width="8" stroke-linecap="round"/>
-<path d="M280 96 Q320 84 365 96" stroke="#16202B" stroke-width="10" stroke-linecap="round" fill="none"/>
-<path d="M558 132 L612 120" stroke="#5E6773" stroke-width="8" stroke-linecap="round"/>
-<path d="M612 120 L652 124 Q672 150 652 186 L630 182" stroke="#16202B" stroke-width="7" stroke-linecap="round" fill="none"/>
-<path d="M370 340 L402 398 M392 398 L418 398" stroke="#5E6773" stroke-width="7" stroke-linecap="round"/>
-<path d="M370 300 L190 312 M370 380 L205 372" stroke="#9AA3AD" stroke-width="3"/>
-<rect x="196" y="360" width="20" height="34" rx="5" fill="#5E6773"/>
-<g class="pt" data-n="1" data-name="Cuadro" role="button" tabindex="0" aria-label="1. Cuadro"><circle class="ring" cx="445" cy="146" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="445" y1="30" x2="445" y2="146" stroke="#B8401C" stroke-width="2"/><circle cx="445" cy="146" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="445" cy="30" r="17" fill="#B8401C"/><text x="445" y="36" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">1</text></g>
-<g class="pt" data-n="2" data-name="Horquilla" role="button" tabindex="0" aria-label="2. Horquilla"><circle class="ring" cx="597" cy="270" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="800" y1="230" x2="597" y2="270" stroke="#B8401C" stroke-width="2"/><circle cx="597" cy="270" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="800" cy="230" r="17" fill="#B8401C"/><text x="800" y="236" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">2</text></g>
-<g class="pt" data-n="3" data-name="Manubrio" role="button" tabindex="0" aria-label="3. Manubrio"><circle class="ring" cx="662" cy="160" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="800" y1="130" x2="662" y2="160" stroke="#B8401C" stroke-width="2"/><circle cx="662" cy="160" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="800" cy="130" r="17" fill="#B8401C"/><text x="800" y="136" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">3</text></g>
-<g class="pt" data-n="4" data-name="Potencia" role="button" tabindex="0" aria-label="4. Potencia"><circle class="ring" cx="585" cy="126" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="560" y1="30" x2="585" y2="126" stroke="#B8401C" stroke-width="2"/><circle cx="585" cy="126" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="560" cy="30" r="17" fill="#B8401C"/><text x="560" y="36" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">4</text></g>
-<g class="pt" data-n="5" data-name="Manillas" role="button" tabindex="0" aria-label="5. Manillas"><circle class="ring" cx="650" cy="124" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="670" y1="30" x2="650" y2="124" stroke="#B8401C" stroke-width="2"/><circle cx="650" cy="124" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="670" cy="30" r="17" fill="#B8401C"/><text x="670" y="36" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">5</text></g>
-<g class="pt" data-n="6" data-name="Sillín" role="button" tabindex="0" aria-label="6. Sillín"><circle class="ring" cx="322" cy="92" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="322" y1="30" x2="322" y2="92" stroke="#B8401C" stroke-width="2"/><circle cx="322" cy="92" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="322" cy="30" r="17" fill="#B8401C"/><text x="322" y="36" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">6</text></g>
-<g class="pt" data-n="7" data-name="Tija" role="button" tabindex="0" aria-label="7. Tija"><circle class="ring" cx="325" cy="128" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="225" y1="60" x2="325" y2="128" stroke="#B8401C" stroke-width="2"/><circle cx="325" cy="128" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="225" cy="60" r="17" fill="#B8401C"/><text x="225" y="66" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">7</text></g>
-<g class="pt" data-n="8" data-name="Bielas y platos" role="button" tabindex="0" aria-label="8. Bielas y platos"><circle class="ring" cx="400" cy="393" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="440" y1="520" x2="400" y2="393" stroke="#B8401C" stroke-width="2"/><circle cx="400" cy="393" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="440" cy="520" r="17" fill="#B8401C"/><text x="440" y="526" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">8</text></g>
-<g class="pt" data-n="9" data-name="Cassette" role="button" tabindex="0" aria-label="9. Cassette"><circle class="ring" cx="190" cy="330" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="110" y1="520" x2="190" y2="330" stroke="#B8401C" stroke-width="2"/><circle cx="190" cy="330" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="110" cy="520" r="17" fill="#B8401C"/><text x="110" y="526" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">9</text></g>
-<g class="pt" data-n="10" data-name="Cambio trasero" role="button" tabindex="0" aria-label="10. Cambio trasero"><circle class="ring" cx="206" cy="385" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="240" y1="520" x2="206" y2="385" stroke="#B8401C" stroke-width="2"/><circle cx="206" cy="385" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="240" cy="520" r="17" fill="#B8401C"/><text x="240" y="526" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">10</text></g>
-<g class="pt" data-n="11" data-name="Freno de disco" role="button" tabindex="0" aria-label="11. Freno de disco"><circle class="ring" cx="634" cy="322" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="800" y1="330" x2="634" y2="322" stroke="#B8401C" stroke-width="2"/><circle cx="634" cy="322" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="800" cy="330" r="17" fill="#B8401C"/><text x="800" y="336" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">11</text></g>
-<g class="pt" data-n="12" data-name="Llanta" role="button" tabindex="0" aria-label="12. Llanta"><circle class="ring" cx="719" cy="370" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="800" y1="430" x2="719" y2="370" stroke="#B8401C" stroke-width="2"/><circle cx="719" cy="370" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="800" cy="430" r="17" fill="#B8401C"/><text x="800" y="436" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">12</text></g>
-<g class="pt" data-n="13" data-name="Cubierta" role="button" tabindex="0" aria-label="13. Cubierta"><circle class="ring" cx="58" cy="330" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="-10" y1="330" x2="58" y2="330" stroke="#B8401C" stroke-width="2"/><circle cx="58" cy="330" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="-10" cy="330" r="17" fill="#B8401C"/><text x="-10" y="336" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">13</text></g>
-<g class="pt" data-n="14" data-name="Pedalier" role="button" tabindex="0" aria-label="14. Pedalier"><circle class="ring" cx="370" cy="340" r="20" fill="none" stroke="#E8693F" stroke-width="4"/><line x1="330" y1="520" x2="370" y2="340" stroke="#B8401C" stroke-width="2"/><circle cx="370" cy="340" r="5" fill="#B8401C" stroke="#FFFFFF" stroke-width="2"/><circle cx="330" cy="520" r="17" fill="#B8401C"/><text x="330" y="526" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">14</text></g>
-</svg>
-<div id="etq" aria-live="polite">Toca un número o un botón "Ver en la bici"</div>
-</figure>
-<ol style="flex: 1 1 300px; margin: 0; padding-left: 26px; display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 7px; font-size: 16px; line-height: 1.4">
-<li><b>Cuadro</b> (marco)</li>
-<li><b>Horquilla</b></li>
-<li><b>Manubrio</b> (manillar)</li>
-<li><b>Potencia</b> (tee)</li>
-<li><b>Manillas</b> Di2: cambian y frenan</li>
-<li><b>Sillín</b></li>
-<li><b>Tija</b> (tubo de sillín)</li>
-<li><b>Bielas y platos</b> (volante)</li>
-<li><b>Cassette</b> (piñones)</li>
-<li><b>Cambio trasero</b> (desviador)</li>
-<li><b>Freno de disco</b></li>
-<li><b>Llanta</b> (aro)</li>
-<li><b>Cubierta</b> (neumático)</li>
-<li><b>Pedalier</b> (caja / BB)</li>
-</ol>
-</div>
-</section>
+const cv=$('#c'), r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:false});
+r.toneMapping=T.NeutralToneMapping; r.toneMappingExposure=1; r.shadowMap.enabled=true; r.shadowMap.type=T.PCFShadowMap;
+const sc=new T.Scene(), cam=new T.PerspectiveCamera(30,1,.02,40), oc=new T.OrbitControls(cam,cv);
+Object.assign(oc,{enableDamping:true,dampingFactor:.07,minDistance:.22,maxDistance:12,maxPolarAngle:1.62,zoomToCursor:true});
 
-<section style="display: flex; flex-direction: column; gap: 16px">
-<h2 class="h2"><span class="n">A</span>Estructura: cuadro y horquilla</h2>
-<p class="sub">El "esqueleto". Define el peso, la rigidez y cómo se siente la bici.</p>
-<div class="g">
-<div class="c"><div class="t">Cuadro <span class="a">(marco)</span></div><div class="v">Carbono · aprobado UCI · cableado interno</div><p>La pieza principal: todo se monta sobre él. "UCI" significa que está homologado para competir. Los cables van por dentro, así que se ve limpio.</p><div class="acc"><button class="ver" data-parts="1" data-name="Cuadro">Ver en la bici →</button><button class="ver foto" type="button" data-img="Road_Bike_Frame_Albuch_Kotter.jpg" data-name="Cuadro">Ver foto real</button></div></div>
-<div class="c"><div class="t">Horquilla</div><div class="v">Carbono · cónica 1-1/8" a 1-1/2"</div><p>Sostiene la rueda delantera y gira con el manubrio. "Cónica" (tapered) = más gruesa abajo, para más rigidez y precisión al doblar.</p><div class="acc"><button class="ver" data-parts="2" data-name="Horquilla">Ver en la bici →</button><button class="ver foto" type="button" data-url="https://images.pexels.com/photos/17539277/pexels-photo-17539277.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" data-page="https://www.pexels.com/photo/brakes-on-a-front-wheel-of-a-vintage-peugeot-bicycle-17539277/" data-note="Pexels · horquilla de una bici antigua de acero; la tuya es de carbono, pero cumple la misma función" data-name="Horquilla">Ver foto real</button></div></div>
-<div class="c"><div class="t">Pedalier <span class="a">(caja de pedalier, BB)</span></div><div class="v">Pressfit BB86</div><p>Los rodamientos donde giran las bielas. "Pressfit" va a presión, sin rosca. Si algún día cruje al pedalear, suele ser aquí.</p><div class="acc"><button class="ver" data-parts="14" data-name="Pedalier">Ver en la bici →</button><button class="ver foto" type="button" data-img="Bottom_bracket_BMC_Team_Elite_29.JPG" data-name="Pedalier">Ver foto real</button></div></div>
-<div class="c"><div class="t">Ejes pasantes <span class="a">(thru axle)</span></div><div class="v">12×100 mm adelante · 12×142 mm atrás</div><p>Ejes de 12 mm que atraviesan el buje y se atornillan al cuadro. Más firmes que el cierre rápido antiguo. Para sacar la rueda, se desatornillan.</p><div class="acc"><button class="ver" data-parts="9,11" data-name="Ejes pasantes">Ver en la bici →</button><button class="ver foto" type="button" data-url="https://images.pexels.com/photos/26956496/pexels-photo-26956496.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" data-page="https://www.pexels.com/photo/close-up-of-the-front-wheel-of-a-bicycle-with-a-disc-brake-26956496/" data-note="Pexels · fíjate en el perno que atraviesa el centro de la rueda (es de MTB, pero el sistema es el mismo)" data-name="Ejes pasantes">Ver foto real</button></div></div>
-</div>
-</section>
+// Estudio: cajas de luz que se reflejan en el barniz
+{ const e=new T.Scene(), box=(x,y,z,w,h,k,c=0xffffff)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,.2,0);e.add(m)};
+  e.add(new T.Mesh(new T.SphereGeometry(20,32,16),new T.ShaderMaterial({side:T.BackSide,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){float t=smoothstep(-.35,.75,p.y);vec3 c=mix(vec3(.20,.19,.19),vec3(.10,.10,.105),t);gl_FragColor=vec4(c,1.);}'})));
+  box(0,5,3.2,9,.8,17,0xfff8f2); box(0,6,-1.5,8,2,6); box(-7,2.4,1,1.2,5,7); box(7,2.4,1,1.2,5,7,0xfff3e6); box(0,3.4,-7,10,.9,11); box(0,3.0,7.5,10,.7,13); box(-3.5,.9,8,.5,3,4); box(4.5,.9,7,.5,3,4);
+  const p=new T.PMREMGenerator(r); sc.environment=p.fromScene(e,.015,.1,50).texture; }
+const sun=new T.DirectionalLight(0xfff4e8,1.5); sun.position.set(.7,2.6,1.6); sun.target.position.set(.1,.1,0); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=5; sun.shadow.bias=-.0004; sun.shadow.normalBias=.006;
+Object.assign(sun.shadow.camera,{left:-1.1,right:1.1,top:1,bottom:-1,near:1,far:5}); sc.add(sun,sun.target);
 
-<section style="display: flex; flex-direction: column; gap: 16px">
-<h2 class="h2"><span class="n">B</span>Transmisión: lo que te hace avanzar</h2>
-<p class="sub">Todo lo que lleva tu fuerza de los pedales a la rueda trasera. Al conjunto Shimano se le llama "grupo".</p>
-<div class="g">
-<div class="c"><div class="t">Grupo</div><div class="v">Shimano 105 Di2 · 12 velocidades</div><p>"Di2" = cambios <b>electrónicos</b>: aprietas un botón y un motor mueve la cadena. Cambios precisos, sin cables que se estiren. Tiene batería: cárgala.</p><div class="acc"><button class="ver" data-parts="5,8,9,10" data-name="Grupo">Ver en la bici →</button><button class="ver foto" type="button" data-img="Shimano_Dura-Ace_9100_mechanical_groupset.jpg" data-note="Un grupo completo, pieza por pieza: manillas, desviadores, bielas con platos, cassette, cadena y frenos. Este es Dura-Ace (el modelo top de Shimano); el tuyo es 105 Di2, con las mismas piezas." data-name="Grupo">Ver foto real</button></div></div>
-<div class="c"><div class="t">Bielas</div><div class="v">Shimano 105 FC-R7100</div><p>Los brazos donde van los pedales. Unen los pedales con los platos.</p><div class="acc"><button class="ver" data-parts="8" data-name="Bielas">Ver en la bici →</button><button class="ver foto" type="button" data-img="Bicycle_crankset_Shimano_105_R7000_%28chainring_50-34%2C_length_172.5mm%2C_11_speed%29.jpg" data-name="Bielas">Ver foto real</button></div></div>
-<div class="c"><div class="t">Platos <span class="a">(volante)</span></div><div class="v">50/34 dientes · "compact"</div><p>Los dos discos dentados de adelante. El grande (50) es para ir rápido en plano; el chico (34) para subir.</p><div class="acc"><button class="ver" data-parts="8" data-name="Platos">Ver en la bici →</button><button class="ver foto" type="button" data-img="Bicycle_crankset_Shimano_105_R7000_%28chainring_50-34%2C_length_172.5mm%2C_11_speed%29.jpg" data-name="Platos">Ver foto real</button></div></div>
-<div class="c"><div class="t">Cassette <span class="a">(piñones)</span></div><div class="v">Shimano 105 CS-R7101 · 11-34</div><p>Los 12 piñones de atrás. El de 11 dientes es el más duro; el de 34, el más liviano. Un 34 atrás es muy cómodo para subidas largas.</p><div class="acc"><button class="ver" data-parts="9" data-name="Cassette">Ver en la bici →</button><button class="ver foto" type="button" data-img="Cassette_Shimano_Ultegra.jpg" data-name="Cassette">Ver foto real</button></div></div>
-<div class="c"><div class="t">Cambio trasero y desviador</div><div class="v">Di2 electrónicos</div><p>El <b>cambio trasero</b> mueve la cadena entre piñones; el <b>desviador delantero</b>, entre los platos.</p><div class="acc"><button class="ver" data-parts="10" data-name="Cambio trasero y desviador">Ver en la bici →</button><button class="ver foto" type="button" data-img="Shimano_105_rear_derailleur.jpg" data-name="Cambio trasero y desviador">Ver foto real</button></div></div>
-<div class="c"><div class="t">Manillas <span class="a">(STI / shifters)</span></div><div class="v">105 Di2</div><p>Donde apoyas las manos. La palanca frena; los botones cambian. La parte de goma donde te apoyas se llama "capuchón" (hoods).</p><div class="acc"><button class="ver" data-parts="5" data-name="Manillas">Ver en la bici →</button><button class="ver foto" type="button" data-img="Shimano_Ultegra_Brifter.jpg" data-name="Manillas">Ver foto real</button></div></div>
-</div>
-</section>
+// Fondo infinito y piso
+const SUELO=-.269;
+sc.background=new T.Color(0xbdb5ae);
+const piso={};
+{ const g=new T.Mesh(new T.SphereGeometry(18,48,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,toneMapped:false,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 p;void main(){float t=clamp(p.y*1.5+.12,0.,1.);vec3 c=mix(vec3(.800,.772,.745),vec3(.655,.618,.585),t);c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.2)))*43758.5)-.5)/255.;gl_FragColor=vec4(c,1.);}`})); g.renderOrder=-9; sc.add(g);
+  const s=new T.Mesh(new T.PlaneGeometry(2.4,1.2),new T.MeshBasicMaterial({map:new T.TextureLoader().load('sombra.png'),transparent:true,depthWrite:false,color:0x140d0a,opacity:1,toneMapped:false})); s.rotation.x=-Math.PI/2; s.position.set(.09,SUELO,0); sc.add(s); piso.s=s;
+  const f=new T.Mesh(new T.PlaneGeometry(6,6),new T.ShadowMaterial({opacity:.2,color:0x1c1410})); f.rotation.x=-Math.PI/2; f.position.y=SUELO-.0005; f.receiveShadow=true; sc.add(f); piso.f=f; }
 
-<section style="display: flex; flex-direction: column; gap: 16px">
-<h2 class="h2"><span class="n">C</span>Ruedas y frenos</h2>
-<p class="sub">Una rueda = buje (centro) + rayos + llanta (aro) + cubierta.</p>
-<div class="g">
-<div class="c"><div class="t">Frenos de disco hidráulicos</div><div class="v">Shimano 105</div><p>Frenan sobre un disco metálico en el buje, con líquido en vez de cable. Frenan fuerte con poco esfuerzo y funcionan igual con lluvia.</p><div class="acc"><button class="ver" data-parts="11" data-name="Frenos de disco hidráulicos">Ver en la bici →</button><button class="ver foto" type="button" data-img="Shimano_Disc_Brake.jpg" data-name="Frenos de disco hidráulicos">Ver foto real</button></div></div>
-<div class="c"><div class="t">Bujes <span class="a">(mazas)</span></div><div class="v">Aluminio · 24 rayos</div><p>El centro de la rueda, donde están los rodamientos y se monta el disco de freno.</p><div class="acc"><button class="ver" data-parts="9,11" data-name="Bujes">Ver en la bici →</button><button class="ver foto" type="button" data-img="Shimano105_hub_hb-1055.jpg" data-name="Bujes">Ver foto real</button></div></div>
-<div class="c"><div class="t">Llantas <span class="a">(aros)</span></div><div class="v">Aluminio doble pared · perfil 30 mm</div><p>"Doble pared" = más resistente. "Perfil 30 mm" es la altura del aro: algo más aerodinámico que uno plano.</p><div class="acc"><button class="ver" data-parts="12" data-name="Llantas">Ver en la bici →</button><button class="ver foto" type="button" data-img="Mavic_CXP_Elite_rim.jpg" data-name="Llantas">Ver foto real</button></div></div>
-<div class="c"><div class="t">Cubiertas <span class="a">(neumáticos)</span></div><div class="v">Schwalbe One Addix TLE · 700×30C</div><p>700 = medida de rueda de ruta; 30 = ancho en mm, cómodo y con buen agarre. "TLE" = preparadas para <b>tubeless</b> (sin cámara). Revisa si vienen con cámara o sin.</p><div class="acc"><button class="ver" data-parts="13" data-name="Cubiertas">Ver en la bici →</button><button class="ver foto" type="button" data-img="Bicycle_wheel.jpg" data-name="Cubiertas">Ver foto real</button></div></div>
-</div>
-</section>
+let bici,modo='explorar',piezas=[],grupos=[],gCad=new T.Group,N={},links=[],inst=[],ruta,fase=0,vel=0,pedalea=false,sel=null,vuelo=null,sucio=true;
+const pide=()=>{sucio=true};
+oc.addEventListener('change',pide);
 
-<section style="display: flex; flex-direction: column; gap: 16px">
-<h2 class="h2"><span class="n">D</span>Puesto de mando: dónde te apoyas</h2>
-<p class="sub">Los "puntos de contacto". Ajustarlos bien es lo que hace cómoda la bici.</p>
-<div class="g">
-<div class="c"><div class="t">Manubrio <span class="a">(manillar)</span></div><div class="v">Polygon Expert · 400 mm (M/L) · 31,8 mm</div><p>Manubrio "de curva" (drop). 31,8 mm es el diámetro central: es el que pides al comprar soportes de reloj, luz o celular.</p><div class="acc"><button class="ver" data-parts="3" data-name="Manubrio">Ver en la bici →</button><button class="ver foto" type="button" data-img="Handlebar_with_fancy_wrap.JPG" data-name="Manubrio">Ver foto real</button></div></div>
-<div class="c"><div class="t">Potencia <span class="a">(tee, stem)</span></div><div class="v">110 mm (M/L) · 7°</div><p>Une el manubrio con la horquilla. Más larga = posición más estirada y aerodinámica.</p><div class="acc"><button class="ver" data-parts="4" data-name="Potencia">Ver en la bici →</button><button class="ver foto" type="button" data-img="Thomson_stems.JPG" data-name="Potencia">Ver foto real</button></div></div>
-<div class="c"><div class="t">Sillín</div><div class="v">Link Flux 2 · rieles CrMo 7 mm</div><p>Los "rieles" son las barras de abajo que lo sujetan a la tija. Desde ahí se ajusta adelante y atrás.</p><div class="acc"><button class="ver" data-parts="6" data-name="Sillín">Ver en la bici →</button><button class="ver foto" type="button" data-img="Road_bike_saddle1.jpg" data-name="Sillín">Ver foto real</button></div></div>
-<div class="c"><div class="t">Tija <span class="a">(tubo de sillín)</span></div><div class="v">Polygon Expert · 27,2 × 350 mm</div><p>El tubo que regula la altura del sillín. 27,2 mm es una medida estándar y cómoda: absorbe algo de vibración.</p><div class="acc"><button class="ver" data-parts="7" data-name="Tija">Ver en la bici →</button><button class="ver foto" type="button" data-img="Detail_view_of_Bicycle_seatpost_and_saddle.jpg" data-name="Tija">Ver foto real</button></div></div>
-<div class="c" style="border-color: #E9B8A3; background: #FFF6F1"><div class="t">Pedales</div><div class="v">No vienen incluidos</div><p>Hay que comprarlos aparte: de plataforma o "automáticos" (clip), que se enganchan a zapatillas especiales.</p><div class="acc"><button class="ver" data-parts="8" data-name="Pedales">Ver en la bici →</button><button class="ver foto" type="button" data-url="https://images.pexels.com/photos/12593200/pexels-photo-12593200.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" data-page="https://www.pexels.com/photo/person-wearing-blue-socks-riding-a-road-buke-12593200/" data-note="Pexels · ciclista con calas enganchadas al pedal" data-name="Pedales">Ver foto real</button></div></div>
-</div>
-</section>
+// Smoke Brown Gloss: pigmento gris pizarra que vira a cobre rosado donde le pega la luz, bajo barniz
+const flip={lo:{value:.06},hi:{value:.46},base:{value:.10},alto:{value:1.0}};
+// uE mezcla la oclusión de la bici armada (canal R) con la de cada pieza suelta (canal G); uV desvanece piezas con un tramado
+const uE={value:0},uV={value:1};
+function prepara(m){const pint=m.name==='paint';if(pint){m.color.set(0x554f59);m.ior=1.8;m.specularColor.setRGB(3.6,1.55,1.6);m.specularIntensity=1;m.roughness=.34}
+  m.onBeforeCompile=q=>{Object.assign(q.uniforms,{uE,uV,fLo:flip.lo,fHi:flip.hi,fBase:flip.base,fAlto:flip.alto});let f=q.fragmentShader;
+    f=f.replace('void main() {',`uniform float uE,uV,fLo,fHi,fBase,fAlto;\nvoid main() {\nif(uV<.995&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>=uV)discard;`);
+    if(m.vertexColors)f=f.replace('#include <color_fragment>','diffuseColor.rgb*=mix(vColor.r,vColor.g,uE);');
+    if(pint)f=f.replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+    { vec3 s=reflectedLight.directSpecular+reflectedLight.indirectSpecular; float k=mix(fBase,fAlto,smoothstep(fLo,fHi,dot(s,vec3(.3333)))); reflectedLight.directSpecular*=k; reflectedLight.indirectSpecular*=k; }`);
+    q.fragmentShader=f}; m.customProgramCacheKey=()=>(pint?'p':'n')+(m.vertexColors?1:0)}
+function alDibujar(o){o.onBeforeRender=(_,__,___,____,m)=>{const v=o.userData.pz?o.userData.pz.v:1;uV.value=v;if(m.userData.uv!==v){m.userData.uv=v;m.uniformsNeedUpdate=true}}}
 
-<section style="background: #16202B; color: #FFFFFF; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">Cómo describirla en una frase</h2>
-<p style="margin: 0; font-size: 21px; line-height: 1.5; color: #F2F4F6; max-width: 900px">"Tengo una <b>Polygon Strattos S7X</b>: cuadro de <b>carbono</b>, grupo <b>105 Di2 de 12</b>, frenos de <b>disco hidráulicos</b>, <b>compact 50/34</b> con cassette <b>11-34</b> y cubiertas de <b>30</b>."</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px">
-<div style="background: #26323F; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.5"><b style="color: #F2A07B">"Voy en el plato grande"</b><br>Usando el plato de 50: terreno plano o rápido.</div>
-<div style="background: #26323F; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.5"><b style="color: #F2A07B">"Me quedé sin piñones"</b><br>Ya estás en el piñón más liviano (34) y la subida sigue.</div>
-<div style="background: #26323F; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.5"><b style="color: #F2A07B">"Ir en las manillas / en la curva"</b><br>Manos arriba en los capuchones, o abajo en la curva del manubrio para ir más aerodinámico.</div>
-<div style="background: #26323F; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.5"><b style="color: #F2A07B">"Cadencia"</b><br>Las vueltas por minuto que das a los pedales.</div>
-</div>
-</section>
+async function baja(u,cb){const x=await fetch(u);if(!x.ok)throw Error(x.status);const tot=+x.headers.get('content-length')||16.3e6,R=x.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await R.read();if(done)break;p.push(value);n+=value.length;cb(Math.min(1,n/tot),n)}return new Blob(p).arrayBuffer()}
 
-<section style="display: flex; flex-direction: column; gap: 16px">
-<h2 class="h2">Lo práctico para tu bici</h2>
-<div class="g">
-<div class="c"><div class="t">Presión de las cubiertas</div><p>Para 700×30 se suele usar entre 55 y 75 psi según tu peso. Respeta el máximo impreso en la cubierta y en la llanta. Menos presión = más cómoda y con más agarre.</p></div>
-<div class="c"><div class="t">Batería Di2</div><p>Los cambios no funcionan sin carga. Se carga por USB en un puerto del cambio trasero y dura cientos de km: revísala antes de una salida larga.</p></div>
-<div class="c"><div class="t">Accesorios: qué medida pedir</div><p>Soportes para manubrio: <b>31,8 mm</b>. Cámara de repuesto: <b>700×28–32C</b>, válvula <b>Presta</b>. Para sacar las ruedas: los ejes se desatornillan.</p></div>
-<div class="c"><div class="t">Freno de disco: cuidado</div><p>No toques el disco con los dedos (la grasa reduce el frenado). Con la rueda afuera, no aprietes la manilla: las pastillas se cierran.</p></div>
-</div>
-</section>
-
-<section id="mantenciones" style="display: flex; flex-direction: column; gap: 22px">
-<h2 class="h2"><span class="n">M</span>Mantenciones</h2>
-<p class="sub">Qué haces tú, qué se hace en el taller y cada cuánto, y qué debería hacer el técnico en cada visita. Los kilómetros son referenciales: con lluvia, tierra o mucho uso, adelanta todo.</p>
-
-<h3 class="mh">Lo que haces tú</h3>
-<div class="g">
-<div class="c"><div class="v">Cuando toque lavado completo · 1 hora</div><div class="t">Guía de lavado en 3D</div><p>Los 10 pasos del lavado, mostrados sobre tu bici, con tus productos y una lista para ir marcando.</p><p><a href="3d/#limpieza">Abrir la guía de lavado</a> · <a href="3d/#desarmar">Ver la bici pieza por pieza</a></p></div>
-<div class="c"><div class="v">Antes de cada salida · 2 min</div><div class="t">Chequeo rápido</div><ul class="ml"><li>Presión de cubiertas (55–75 psi según tu peso).</li><li>Ejes pasantes bien apretados.</li><li>Aprieta ambas manillas: deben frenar firme, sin ir hasta el manubrio.</li><li>Batería Di2 y luces cargadas.</li></ul></div>
-<div class="c"><div class="v">Cada 150–300 km o después de lluvia</div><div class="t">Limpiar y lubricar cadena</div><ul class="ml"><li>Pasa un paño por la cadena girando los pedales hacia atrás.</li><li>Una gota de lubricante por eslabón, por dentro.</li><li>Espera unos minutos y saca el exceso con un paño: el lubricante va dentro, no por fuera.</li></ul></div>
-<div class="c"><div class="v">Cada mes</div><div class="t">Lavado y revisión visual</div><ul class="ml"><li>Agua, jabón suave y esponja. Nunca hidrolavadora: mete agua en los rodamientos.</li><li>Busca cortes o vidrios incrustados en las cubiertas.</li><li>Revisa el cuadro por golpes o trizaduras, sobre todo si se cayó.</li></ul></div>
-<div class="c"><div class="v">Cuando lo pida</div><div class="t">Cargar el Di2</div><ul class="ml"><li>Se carga por USB en el cambio trasero.</li><li>Dura bastante, pero no la dejes llegar a cero: sin batería quedas en un solo cambio.</li><li>Si sales seguido, cárgala cada 2–3 semanas.</li></ul></div>
-</div>
-
-<h3 class="mh">En el taller</h3>
-<div class="g">
-<div class="c tl"><div class="v">Al mes o a los 300–500 km</div><div class="t">Primera revisión (bici nueva)</div><p>Los cables, rayos y pernos se asientan con el uso. Muchas tiendas la incluyen gratis: pregúntalo.</p><div class="qh">Qué hace el técnico</div><ul class="ml"><li>Revisa el apriete de potencia, manubrio y tija con llave de torque (en carbono no se aprieta "al ojo").</li><li>Revisa la tensión de los rayos y que las ruedas giren derechas.</li><li>Ajuste fino del cambio Di2 con su modo de ajuste.</li><li>Revisa que los frenos no rocen el disco.</li></ul></div>
-<div class="c tl"><div class="v">Cada 3 meses o ~2.000 km</div><div class="t">Mantención básica</div><p>La visita de rutina. Rápida y barata.</p><div class="qh">Qué hace el técnico</div><ul class="ml"><li>Mide el desgaste de la cadena con un medidor (si pasa 0,5%, se cambia).</li><li>Limpia la transmisión: cadena, cassette y platos.</li><li>Mide el grosor de las pastillas de freno.</li><li>Centra ruedas y revisa juego en la dirección.</li><li>Actualiza el Di2 con la app E-Tube de Shimano, si hay versión nueva.</li></ul></div>
-<div class="c tl"><div class="v">Una vez al año o ~5.000 km</div><div class="t">Mantención completa</div><p>La grande. Desarma, limpia y cambia lo gastado.</p><div class="qh">Qué hace el técnico</div><ul class="ml"><li><b>Purga de frenos:</b> cambia el aceite de los frenos hidráulicos. Shimano usa <b>aceite mineral</b>, no líquido de auto.</li><li>Saca, limpia y engrasa la dirección.</li><li>Revisa el pedalier (BB86 Pressfit): si cruje o gira áspero, se cambian los rodamientos.</li><li>Revisa los rodamientos de los bujes.</li><li>Cambia la cinta del manubrio.</li><li>Revisa el cuadro de carbono por daños.</li></ul></div>
-</div>
-
-<h3 class="mh">Piezas que se gastan</h3>
-<div class="g">
-<div class="c"><div class="t">Cadena</div><div class="v">Cada ~3.000–5.000 km</div><p>Se mide, no se adivina. Cambiarla a tiempo cuida el cassette y los platos, que son mucho más caros.</p></div>
-<div class="c"><div class="t">Cassette</div><div class="v">Cada 2–3 cadenas</div><p>Si después de poner cadena nueva el cambio "salta", el cassette está gastado.</p></div>
-<div class="c"><div class="t">Pastillas de freno</div><div class="v">Cada ~1.500–3.000 km</div><p>Se cambian cuando quedan 0,5 mm de material. Con lluvia se gastan mucho más rápido. Si chirrían o frenas menos, revísalas.</p></div>
-<div class="c"><div class="t">Cubiertas</div><div class="v">Cada ~3.000–5.000 km</div><p>La trasera se gasta antes. Cámbiala si se ve aplanada al centro, con cortes o con la tela a la vista.</p></div>
-<div class="c"><div class="t">Cinta de manubrio</div><div class="v">Cada año</div><p>Se ensucia y se rompe con el sudor y las caídas. Es barata y la bici se ve nueva.</p></div>
-<div class="c"><div class="t">Líquido sellante</div><div class="v">Cada 3–6 meses (solo tubeless)</div><p>Si algún día pasas a tubeless, el líquido se seca y hay que rellenarlo.</p></div>
-</div>
-
-<h3 class="mh">Lo que nunca hay que hacer</h3>
-<div class="c" style="border-color: #E9B8A3; background: #FFF6F1"><ul class="ml"><li><b>Hidrolavadora:</b> saca la grasa de los rodamientos.</li><li><b>WD-40 como lubricante de cadena:</b> limpia, pero no lubrica. Usa lubricante de cadena.</li><li><b>Aceite, grasa o spray cerca de los discos:</b> los frenos dejan de frenar y hay que cambiar pastillas.</li><li><b>Apretar pernos en carbono sin torque:</b> el carbono se triza. Si ajustas algo tú, usa llave de torque.</li><li><b>Líquido de frenos de auto (DOT):</b> tus frenos Shimano usan solo aceite mineral.</li></ul></div>
-
-<div style="background: #16202B; color: #FFFFFF; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Frases para el taller</div>
-<ul class="ml" style="color: #F2F4F6"><li>"¿Me puedes medir el desgaste de la cadena?"</li><li>"¿Cuánto le queda a las pastillas?"</li><li>"Hazle purga a los frenos, son hidráulicos con aceite mineral."</li><li>"¿Me revisas los torques? El cuadro es de carbono."</li><li>"¿Me actualizas el Di2 con E-Tube?"</li></ul>
-</div>
-</section>
-
-</div>
-<button id="volver" type="button">← Volver a la explicación</button>
-<script>
-(function(){
-var mapa=document.getElementById('mapa'),etq=document.getElementById('etq'),volver=document.getElementById('volver'),pts=[].slice.call(document.querySelectorAll('.pt')),origen=null;
-function show(parts,name){
-  mapa.classList.add('on');
-  pts.forEach(function(p){p.classList.toggle('sel',parts.indexOf(p.getAttribute('data-n'))>-1)});
-  etq.textContent=name;
+async function inicia(){
+  const [buf,cad]=await Promise.all([baja('strattos.glb',(f,n)=>{$('#load').style.setProperty('--p',f*100+'%');$('#load span').textContent=`Cargando la bici… ${(n/1e6).toFixed(1)} MB`}),fetch('cadena.json').then(x=>x.json())]);
+  const L=new T.GLTFLoader(); L.setMeshoptDecoder(T.MeshoptDecoder);
+  bici=(await L.parseAsync(buf,'')).scene; ruta=cad;
+  const an=r.capabilities.getMaxAnisotropy();
+  bici.traverse(o=>{ if(/^(Steer|FrontWheel|RearWheel|Cassette|Crank|Chain|PulleyG|PulleyT)$/.test(o.name))N[o.name]=o;
+    if(o.isMesh){const m=o.material,d=m.alphaTest>0||m.transparent; o.castShadow=!d; o.receiveShadow=!d;
+      for(const k of['map','normalMap'])if(m[k])m[k].anisotropy=an;
+      if(d){m.transparent=true;m.depthWrite=false;m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-2}
+      if(!m.userData.lista){m.userData.lista=1;prepara(m)} alDibujar(o)}
+    const k=/^([a-z]+)__([a-z0-9_]+?)__([A-Za-z]+)/.exec(o.name); if(k&&PIEZAS[k[2]]&&!/__/.test(o.parent.name))piezas.push({o,id:k[2],clave:k[1],v:1,p0:null,off:mm(PIEZAS[k[2]][1])}); });
+  // cadena: eslabones instanciados que recorren la trayectoria real
+  const ps=[[],[]]; N.Chain.traverse(o=>{const k=/^link_(\d+)/.exec(o.name); if(k&&!links[+k[1]])links[+k[1]]=o});
+  for(const par of[0,1]) links[par].traverse(o=>{if(o.isMesh)ps[par].push({g:o.geometry,m:o.material,l:o===links[par]?new T.Matrix4():o.matrix.clone()})});
+  const cuant=[0,1].map(p=>{const s=new T.Vector3;links[p].matrixWorld.decompose(new T.Vector3,new T.Quaternion,s);return links[p].scale.x});
+  bici.updateMatrixWorld(true);
+  // la cuantización mete escala y desfase en el nodo: se recupera restando la pose teórica
+  const base=[0,1].map(p=>pose(p*12.7,new T.Matrix4()).invert().multiply(links[p].matrixWorld));
+  N.Chain.visible=false; bici.updateMatrixWorld(true);
+  for(const par of[0,1])for(const q of ps[par]){const im=new T.InstancedMesh(q.g,q.m,ruta.n/2);im.userData={par,l:base[par].clone().multiply(q.l)};im.name='cadena__Chain';im.castShadow=true;im.frustumCulled=false;im.userData.mm=1;inst.push(im);gCad.add(im)}
+  sc.add(gCad);
+  piezas.push({o:gCad,id:'cadena',clave:'cadena',v:1,off:mm(GRUPOS.Chain)});
+  let lejos=0; for(const p of piezas){p.p0=p.o.position.clone();p.o.traverse(x=>{if(x.isMesh){x.userData.pz=p;alDibujar(x)}});lejos=Math.max(lejos,p.off.length())}
+  for(const k in GRUPOS)if(N[k]&&k!=='Chain')grupos.push({o:N[k],p0:N[k].position.clone(),off:mm(GRUPOS[k])});
+  for(const p of [...piezas,...grupos])p.dem=.38*(1-Math.min(1,p.off.length()/lejos));
+  sc.add(bici); cadena(0); muestras(); bolsas(); r.compile(sc,cam);
+  $('#load').remove(); $('#modos').hidden=false; ver('Completa',true); addEventListener('resize',()=>{talla();caps=null;if(modo==='desarmar')guia=1;if(modo==='limpieza')irPaso(paso,true)}); ruta0(); addEventListener('hashchange',ruta0); requestAnimationFrame(cuadro);
 }
-document.querySelectorAll('.ver').forEach(function(b){b.addEventListener('click',function(){
-  origen=b.closest('.c');show(b.getAttribute('data-parts').split(','),b.getAttribute('data-name'));
-  mapa.scrollIntoView({behavior:'smooth',block:'center'});
-  volver.textContent='← Volver a '+b.getAttribute('data-name');volver.style.display='block';
-})});
-pts.forEach(function(p){function act(){origen=null;volver.style.display='none';show([p.getAttribute('data-n')],p.getAttribute('data-n')+'. '+p.getAttribute('data-name'))}
-  p.addEventListener('click',act);p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});
-volver.addEventListener('click',function(){if(origen){origen.scrollIntoView({behavior:'smooth',block:'center'});origen.classList.add('flash');setTimeout(function(){origen.classList.remove('flash')},1500)}volver.style.display='none'});
-})();
-</script>
-<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mcap"><button id="mclose" type="button" aria-label="Cerrar">×</button>
-<div id="mbox"><img id="mimg" alt=""><div id="mcap"></div><div id="mcred"></div></div></div>
-<script>
-(function(){
-var m=document.getElementById('modal'),img=document.getElementById('mimg'),cap=document.getElementById('mcap'),cred=document.getElementById('mcred');
-function close(){m.classList.remove('on');img.removeAttribute('src')}
-document.querySelectorAll('.ver.foto').forEach(function(b){b.addEventListener('click',function(){
-  var f=b.getAttribute('data-img'),u=b.getAttribute('data-url'),pg=b.getAttribute('data-page'),note=b.getAttribute('data-note');
-  var src=u||('https://commons.wikimedia.org/wiki/Special:FilePath/'+f+'?width=900');
-  var link=pg||('https://commons.wikimedia.org/wiki/File:'+f);var org=u?'Pexels':'Wikimedia Commons';
-  cap.textContent=b.getAttribute('data-name')+' · foto de referencia';cred.textContent='Cargando foto…';
-  img.onload=function(){cred.innerHTML=(note?note.replace(/^Pexels · /,'')+'<br>':'')+'Foto: <a href="'+link+'" target="_blank" rel="noopener">'+org+'</a> (autor y licencia). No es tu bici.'};
-  img.onerror=function(){cred.innerHTML='No se pudo cargar aquí. <a href="'+link+'" target="_blank" rel="noopener">Abrir la foto en '+org+'</a>'};
-  img.alt='Foto de referencia: '+b.getAttribute('data-name');img.src=src;m.classList.add('on');
-})});
-document.getElementById('mclose').addEventListener('click',close);
-m.addEventListener('click',function(e){if(e.target===m)close()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-})();
+// punto de la trayectoria (mm) -> escena (m)
+const P=new T.Vector3,Q=new T.Vector3,X=new T.Vector3,Y=new T.Vector3(0,0,-1),Z=new T.Vector3;
+function en(s,v){const p=ruta.path,L=ruta.L;s=((s%L)+L)%L;let a=0,b=p.length-1;while(b-a>1){const m=a+b>>1;p[m][3]<=s?a=m:b=m}const A=p[a],B=a===p.length-1||p[b][3]<=s?[...p[0].slice(0,3),L]:p[b],t=(s-A[3])/((B[3]-A[3])||1);return v.set((A[0]+(B[0]-A[0])*t)/1e3,(A[1]+(B[1]-A[1])*t)/1e3,-(A[2]+(B[2]-A[2])*t)/1e3)}
+function pose(s,M){en(s,P);en(s+12.7,Q);X.subVectors(Q,P).normalize();Y.set(0,0,-1).addScaledVector(X,X.z).normalize();Z.crossVectors(X,Y);return M.makeBasis(X,Z.clone().negate(),Y.clone().negate()).setPosition(P.add(Q).multiplyScalar(.5))}
+const M=new T.Matrix4;
+function cadena(d){for(const im of inst){for(let i=0;i<ruta.n/2;i++){pose((2*i+im.userData.par)*12.7+d,M);im.setMatrixAt(i,M.multiply(im.userData.l))}im.instanceMatrix.needsUpdate=true}}
+const eje=new T.Vector3(-Math.cos(rad(71.5)),Math.sin(rad(71.5)),0);
+let sentido=1,atras=0;
+function mueve(dt){const quiere=pedalea&&modo==='explorar'?1:modo==='limpieza'&&!still?.55*(PASOS[paso].gira||0):0;vel+=(quiere-vel)*(1-Math.exp(-dt*2.2));if(Math.abs(vel)<.002&&!quiere){vel=0;return}
+  const w=vel*4.6*dt;fase+=w;if(w<0)atras+=w;const t=ruta.teeth,mm=fase*50*12.7/(2*Math.PI),g=n=>-mm*2*Math.PI/(n*12.7);
+  // al pedalear hacia atrás gira el cassette sobre el núcleo y la rueda queda quieta
+  const libre=-atras*50/t.cog;N.Crank.rotation.z=-fase;N.RearWheel.rotation.z=N.FrontWheel.rotation.z=g(t.cog)-libre;N.Cassette.rotation.z=libre;N.PulleyG.rotation.z=-g(t.guide);N.PulleyT.rotation.z=g(t.tension);cadena(mm%ruta.L);pide()}
+
+function talla(){const w=innerWidth,h=innerHeight;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();pide()}
+function ver(n,ya){const[a,b]=VISTAS[n],t=new T.Vector3(...b),p=new T.Vector3(...a),k=Math.max(1,(n==='Completa'||n==='Lateral'?1.12:1.05)/cam.aspect);p.sub(t).multiplyScalar(k).add(t);
+  document.querySelectorAll('#vistas button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===n));
+  if(ya||still){cam.position.copy(p);oc.target.copy(t);oc.update();pide()}else vuelo={t:0,p0:cam.position.clone(),q0:oc.target.clone(),p,q:t}}
+let ant=0,titulo=true;
+function esfera(a,b,e,s0,s1,p,t){const x=new T.Spherical().setFromVector3(s0),y=new T.Spherical().setFromVector3(s1);let d=y.theta-x.theta;d-=2*Math.PI*Math.round(d/2/Math.PI);t.lerpVectors(a,b,e);return p.setFromSpherical(new T.Spherical(x.radius+(y.radius-x.radius)*e,x.phi+(y.phi-x.phi)*e,x.theta+d*e)).add(t)}
+function cuadro(ms){requestAnimationFrame(cuadro);const dt=Math.min(.05,(ms-ant)/1e3);ant=ms;
+  if(vuelo){vuelo.t=Math.min(1,vuelo.t+dt/1.1);const e=1-(1-vuelo.t)**3;esfera(vuelo.q0,vuelo.q,e,vuelo.p0.clone().sub(vuelo.q0),vuelo.p.clone().sub(vuelo.q),cam.position,oc.target);pide();if(vuelo.t===1)vuelo=null}
+  if(luz>0){luz-=dt;if(luz<=0)limpia();else if(luz<1.2)for(const[o]of brillo)o.material.emissiveIntensity=luz/6;pide()}
+  desarma(dt);ambiente(dt);oc.update();mueve(dt);
+  if(modo==='explorar'){const lejos=cam.position.distanceTo(oc.target)>2;if(lejos!==titulo)$('#txt').style.opacity=+(titulo=lejos)}
+  if(sucio){sucio=false;r.render(sc,cam);if(!$('#lab').hidden)modo==='limpieza'?rotulaPin():rotulos()}}
+
+/* ---------- Desarmar ---------- */
+const mm=v=>new T.Vector3(v[0],v[2],-v[1]).multiplyScalar(.001),suave=x=>x*x*x*(x*(x*6-15)+10),FIN=CAPITULOS.length-1;
+let E=0,s=0,sMeta=0,guia=0,caps=null,quieto=0,capAct=-1;
+// separa las piezas: las que van más lejos salen primero, así nada atraviesa a su vecina
+function separa(e){E=e;for(const p of piezas)p.o.position.copy(p.p0).addScaledVector(p.off,suave(Math.min(1,Math.max(0,(e-p.dem)/(1-.38)))));
+  for(const g of grupos)g.o.position.copy(g.p0).addScaledVector(g.off,suave(Math.min(1,Math.max(0,(e-g.dem)/(1-.38)))));
+  uE.value=Math.min(1,e*1.6);sc.environmentIntensity=1+.9*uE.value;piso.s.material.opacity=Math.max(0,1-e*4);piso.f.material.opacity=.2*Math.max(0,1-e*3);piso.s.visible=piso.f.visible=e<.35;
+  const c=sun.shadow.camera,k=1.1+e*.7;if(c.right!==k){c.left=c.bottom=-k;c.right=c.top=k;c.updateProjectionMatrix()}
+  bici.updateMatrixWorld(true);gCad.updateMatrixWorld(true);pide()}
+// puntos de muestra de cada pieza, para encuadrar y para apuntar los rótulos
+function muestras(){const v=new T.Vector3;for(const p of piezas){p.pts=[];p.o.updateWorldMatrix(true,true);p.o.traverse(x=>{if(!x.isMesh)return;
+    if(x.isInstancedMesh){for(let i=0;i<x.count;i+=2){x.getMatrixAt(i,M);p.pts.push([x,new T.Vector3().setFromMatrixPosition(M)])}return}
+    const a=x.geometry.attributes.position,n=Math.max(1,Math.floor(a.count/90));for(let i=0;i<a.count;i+=n)p.pts.push([x,new T.Vector3().fromBufferAttribute(a,i)])})}}
+const mundo=p=>p.pts.map(([o,v])=>v.clone().applyMatrix4(o.matrixWorld));
+// cámara que deja todos los puntos dentro de un rectángulo de la pantalla (en px)
+function encuadra(d,P,R){const W=innerWidth,H=innerHeight,ty=Math.tan(rad(cam.fov)/2),tx=ty*W/H,f=new T.Vector3(...d).normalize(),rr=new T.Vector3(0,1,0).cross(f).normalize(),u=new T.Vector3().crossVectors(f,rr),
+    xl=R.l/W*2-1,xr=R.r/W*2-1,yb=1-R.b/H*2,yt=1-R.t/H*2,q=P.map(p=>[p.dot(rr),p.dot(u),p.dot(f)]);let lo=Math.max(...q.map(x=>x[2]))+.05,hi=lo+30,a,b;
+  const cabe=D=>{let x0=-1e9,x1=1e9,y0=-1e9,y1=1e9;for(const[x,y,z]of q){const k=D-z;x0=Math.max(x0,x-xr*k*tx);x1=Math.min(x1,x-xl*k*tx);y0=Math.max(y0,y-yt*k*ty);y1=Math.min(y1,y-yb*k*ty)}a=(x0+x1)/2;b=(y0+y1)/2;return x0<=x1&&y0<=y1};
+  for(let i=0;i<26;i++){const m=(lo+hi)/2;cabe(m)?hi=m:lo=m}cabe(hi);const z=q.reduce((n,x)=>n+x[2],0)/q.length,t=new T.Vector3().addScaledVector(rr,a).addScaledVector(u,b).addScaledVector(f,z);return{q:t,p:t.clone().addScaledVector(f,hi-z)}}
+const angosto=()=>innerWidth<=760;
+const abierta=()=>modo==='desarmar'&&!$('#info').hidden,panel=()=>abierta()?angosto()?$('#info').offsetHeight:352:0;
+function calcula(){const e=E;caps=CAPITULOS.map((c,i)=>{separa(i===0||i===FIN?0:1);const P=piezas.filter(p=>(!c.p||c.p.includes(p.id))&&(!c.f||c.f.test(p.id))).flatMap(mundo),W=innerWidth,H=innerHeight,lados=i&&i<FIN;
+    return encuadra(c.d,P,angosto()?{l:20,r:W-20,t:lados?212:200,b:H-(panel()?panel()+16:lados?136:110)}:{l:W>1050&&lados?250:Math.min(60,W*.06),r:W-panel()-(W>1050&&lados?panel()?190:235:60),t:lados?90:110,b:H-105})});separa(e)}
+function pon(x,ya){sMeta=Math.min(FIN,Math.max(0,x));guia=1;quieto=0;if(ya)s=sMeta;if(!arrastra||dedo)$('#tiempo').value=sMeta;pide()}
+function desarma(dt){
+  if(modo!=='desarmar'){if(E>0){s=0;separa(Math.max(0,E-dt*1.4))}desvanece(dt,null);return}
+  if(!caps)calcula();
+  // al soltar entre dos capítulos se acomoda en el más cercano; el primer tramo queda donde lo dejes
+  quieto+=dt;const f=sMeta-Math.floor(sMeta);if(quieto>.35&&!arrastra&&f>.001&&f<.999&&sMeta>1)sMeta=f>.5?Math.ceil(sMeta):Math.floor(sMeta);
+  const v=still?sMeta:s+(sMeta-s)*(1-Math.exp(-dt*6.5));if(Math.abs(v-s)>1e-5||v!==sMeta){s=Math.abs(sMeta-v)<4e-4?sMeta:v;if(!arrastra||dedo)$('#tiempo').value=s;pide()}
+  const e=s<1?s:s>FIN-1?FIN-s:1;if(Math.abs(e-E)>1e-5)separa(e);
+  const i=Math.min(FIN-1,Math.floor(s)),k=suave(s-i),a=caps[i],b=caps[i+1];
+  if(guia){const p=new T.Vector3,t=new T.Vector3;esfera(a.q,b.q,k,a.p.clone().sub(a.q),b.p.clone().sub(b.q),p,t);const w=still?1:1-Math.exp(-dt*9);
+    if(cam.position.distanceTo(p)+oc.target.distanceTo(t)>1e-4){esfera(oc.target.clone(),t,w,cam.position.clone().sub(oc.target),p.sub(t),cam.position,oc.target);pide()}}
+  const c=Math.round(s);if(c!==capAct){capAct=c;titula(CAPITULOS[c]);elige(null);arma(c)}
+  desvanece(dt,CAPITULOS[c].p);
+  $('#lab').style.opacity=(c===0||c===FIN||Math.abs(s-c)>.12)?0:1}
+function desvanece(dt,ids){for(const p of piezas){const m=!ids||ids.includes(p.id)?1:0;if(p.v===m)continue;p.v=still?m:m>p.v?Math.min(1,p.v+dt*3.2):Math.max(0,p.v-dt*3.2);p.o.visible=p.v>.01;p.o.traverse(x=>{if(x.isMesh)x.castShadow=p.v>.5&&!x.material.transparent});pide()}}
+function titula(c){$('#txt').innerHTML='<h2></h2><p></p>';$('#txt h2').textContent=c.t;$('#txt p').textContent=c.x}
+// rótulos con línea guía; en pantallas angostas son números con su lista abajo
+let rot=[];
+function arma(c){const C=CAPITULOS[c],L=$('#lab'),ids=c===0||c===FIN?[]:C.rot?Object.keys(C.rot):C.p,ch=angosto();L.querySelectorAll('button').forEach(b=>b.remove());$('#lista').innerHTML='';rot=[];
+  ids.forEach((id,i)=>{const p=piezas.filter(p=>p.id===id),d=PIEZAS[id];if(!p.length)return;const t=C.rot?C.rot[id]:d[0]+(d[2]?' ×'+d[2]:''),b=document.createElement('button');b.textContent=ch?i+1:t;if(ch)b.tabIndex=-1;if(ch)b.className='n';b.onclick=()=>elige(id,true);L.append(b);const R={b,p,i,t,id};rot.push(R);
+    if(ch){const l=document.createElement('button');l.innerHTML='<b></b><span></span>';l.firstChild.textContent=i+1;l.lastChild.textContent=t;l.onclick=()=>elige(sel===id?null:id,true);$('#lista').append(l);R.l=l}})
+  $('#lista').scrollLeft=0;rot.forEach(R=>R.w=R.b.offsetWidth);pide()}
+function rotulos(){const W=innerWidth,H=innerHeight,svg=$('#lab svg');if(!rot.length){svg.innerHTML='';return}
+  const v=new T.Vector3;for(const R of rot){const q=[];for(const p of R.p)for(const[o,x]of p.pts){v.copy(x).applyMatrix4(o.matrixWorld).project(cam);q.push([(v.x+1)/2*W,(1-v.y)/2*H])}
+    let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[x,y]of q){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}const cx=(x0+x1)/2,cy=(y0+y1)/2;let m=1e9,a;for(const z of q){const d=Math.hypot(z[0]-cx,z[1]-cy);if(d<m){m=d;a=z}}
+    // si la pieza es un aro, el centro está vacío: apunta a su borde de arriba o de abajo
+    if(m>.3*Math.max(x1-x0,y1-y0)/2){let n=1e9;const s=R.i%2?1:-1;for(const z of q){const d=-s*z[1]+Math.abs(z[0]-cx)*.6;if(d<n){n=d;a=z}}}R.a=a}
+  if(angosto()){svg.innerHTML='';const B=rot.map(R=>[...R.a]);for(let k=0;k<30;k++)for(let i=0;i<B.length;i++)for(let j=0;j<i;j++){let dx=B[i][0]-B[j][0],dy=B[i][1]-B[j][1],d=Math.hypot(dx,dy);if(d<27){if(d<.01){dx=.3;dy=1;d=1}const w=(27-d)/2/d;B[i][0]+=dx*w;B[i][1]+=dy*w;B[j][0]-=dx*w;B[j][1]-=dy*w}}
+    rot.forEach((R,i)=>R.b.style.transform=`translate(${Math.min(W-28,Math.max(2,B[i][0]-13))}px,${Math.min(H-(panel()?panel()+30:150),Math.max(60,B[i][1]-13))}px)`);return}
+  const cols=[[],[]],med=[...rot].sort((a,b)=>a.a[0]-b.a[0]),n=Math.ceil(med.length/2),pn=panel(),alto=$('#txt').getBoundingClientRect().bottom+6;med.forEach((R,i)=>cols[i<n?0:1].push(R));let h='';
+  cols.forEach((L,k)=>{L.sort((a,b)=>a.a[1]-b.a[1]);const lo=k?84:alto,hi=H-112,paso=Math.min(32,(hi-lo)/Math.max(1,L.length));let y=lo;for(const R of L){R.y=Math.max(y,R.a[1]-13);y=R.y+paso}y=hi;for(const R of[...L].reverse()){R.y=Math.min(R.y,y-26);y=R.y-(paso-26)}
+    for(const R of L){const x=k?W-24-pn-R.w:24;R.b.style.transform=`translate(${x}px,${R.y}px)`;const x1=k?x-4:x+R.w+4,x2=x1+(k?-14:14);h+=`<path d="M${x1} ${R.y+13}H${x2}L${R.a[0].toFixed(1)} ${R.a[1].toFixed(1)}"/><circle cx="${R.a[0].toFixed(1)}" cy="${R.a[1].toFixed(1)}" r="2.6"/>`}});svg.innerHTML=h}
+let arrastra=false;
+$('#tiempo').max=FIN;$('#tiempo').oninput=e=>{sMeta=+e.target.value;guia=1;quieto=0;arrastra=true;pide()};$('#tiempo').onchange=()=>{arrastra=false;quieto=.3};
+$('#ant').onclick=()=>pon(Math.ceil(sMeta-.02)-1);$('#sigc').onclick=()=>pon(sMeta>=FIN?0:Math.floor(sMeta+.02)+1);
+// la rueda del mouse avanza la animación; pellizcar en el trackpad sigue acercando
+addEventListener('wheel',e=>{if(modo!=='desarmar'||e.ctrlKey||e.target.closest('#lista,#info'))return;e.preventDefault();e.stopImmediatePropagation();const d=e.deltaY*(e.deltaMode?20:1);pon(sMeta+Math.max(-.22,Math.min(.22,d/900)))},{capture:true,passive:false});
+// con un dedo: arriba y abajo avanza, hacia los lados gira
+let dedo=null;const dedos=new Set;
+cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')dedos.add(e.pointerId);if(modo==='desarmar'){if(e.pointerType==='mouse'||dedos.size>1){guia=0;dedo=null}else dedo={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,eje:0}}});
+cv.addEventListener('pointermove',e=>{if(!dedo||modo!=='desarmar')return;const dx=e.clientX-dedo.x,dy=e.clientY-dedo.y;if(!dedo.eje){const a=Math.abs(e.clientX-dedo.x0),b=Math.abs(e.clientY-dedo.y0);if(Math.max(a,b)<7)return;dedo.eje=b>a?1:2}
+  dedo.x=e.clientX;dedo.y=e.clientY;if(dedo.eje===1){arrastra=true;pon(sMeta-dy/(innerHeight*.5))}else{guia=0;cam.position.sub(oc.target).applyAxisAngle(new T.Vector3(0,1,0),-dx*.008).add(oc.target);pide()}});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{dedos.delete(e.pointerId);if(dedo){dedo=null;arrastra=false;quieto=.2}});
+
+/* ---------- Limpieza ---------- */
+let paso=0;const CLAVE='strattos-lavado',bolsa={};let hechos={};try{hechos=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
+// paño y bolsa sobre cada disco
+function bolsas(){const g=new T.SphereGeometry(1,220,110),a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),t=Math.atan2(y,x),R=Math.hypot(x,y),k=1+.04*Math.sin(t*5+z*3)*R+.03*Math.abs(Math.sin(t*11+z*7+R*5))*R+.014*Math.sin(t*31+R*17)*R;a.setXYZ(i,x*k,y*k*(1+.05*(y<0)),Math.sign(z)*Math.abs(z)**.55*(1+.2*Math.sin(t*7+R*11)*(1-R)+.16*Math.abs(Math.sin(t*9.5-R*9))+.07*Math.sin(t*26+R*21)+.05*Math.sin(t*47-R*33)))}g.computeVertexNormals();
+  const m=new T.MeshPhysicalMaterial({color:0xf2f6f8,transparent:true,opacity:.34,roughness:.16,clearcoat:1,clearcoatRoughness:.12,side:T.DoubleSide,depthWrite:false,envMapIntensity:1.5}),li=new T.MeshStandardMaterial({color:0xb8461f,roughness:.75}),pa=new T.MeshStandardMaterial({color:0x8fb4c9,roughness:.95});
+  for(const[k,n,z]of[['del','FrontWheel',-.0365],['tras','RearWheel',-.0568]]){const b=new T.Mesh(g,m);b.scale.set(.09,.09,.0125);b.castShadow=true;const e=new T.Mesh(new T.TorusGeometry(.0335,.0022,10,60),li);const pn=new T.Mesh(g,pa);pn.scale.set(.0835,.0835,.0088);pn.castShadow=true;const G=new T.Group;G.add(pn,b,e);e.position.z=-.0125;G.position.copy(N[n].getWorldPosition(new T.Vector3));G.position.z+=z;G.visible=false;sc.add(G);bolsa[k]=G}}
+// atril y cosas del lavado: se bajan la primera vez que se abre la limpieza
+let cosas=null,alza=0,alzaM=0,agua=null;
+async function trae(){if(cosas)return;cosas={};const L=new T.GLTFLoader();L.setMeshoptDecoder(T.MeshoptDecoder);try{const[g,es]=await Promise.all([fetch('atril.glb').then(q=>q.arrayBuffer()).then(b=>L.parseAsync(b,'')),fetch('espuma.json').then(q=>q.json())]);for(const c of[...g.scene.children]){const o=new T.Group;o.name=c.name;o.add(c);cosas[o.name]=o;o.visible=false;o.traverse(x=>{if(!x.isMesh)return;x.castShadow=x.receiveShadow=true;const m=x.material;if(!m.userData.lista){m.userData.lista=1;
+      if(m.name==='espuma')m.roughness=.45;if(/^pano|esponja/.test(m.name))m.side=T.DoubleSide}});sc.add(o)}
+    const bu=new T.SphereGeometry(1,14,10),mb=new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.5,roughness:.06,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.5,depthWrite:true});
+    for(const k in es){const a=es[k],n=a.length/4,im=new T.InstancedMesh(bu,mb,n);for(let i=0;i<n;i++){const[x,y,z,q]=a.slice(i*4,i*4+4).map(v=>v/2e4);im.setMatrixAt(i,M.makeScale(q,q,q).setPosition(x,z,-y))}im.frustumCulled=false;im.receiveShadow=true;if(!cosas[k]){cosas[k]=new T.Group;cosas[k].visible=false;sc.add(cosas[k])}cosas[k].add(im)}
+    if(modo==='limpieza')monta(PASOS[paso])}catch(e){cosas=null;console.warn('atril.glb',e)}}
+function monta(p){alzaM=p.atril?.3:0;if(still)alza=alzaM;trae();if(cosas)for(const k in cosas)cosas[k].visible=k==='atril'?!!p.atril:k==='pistola'?!!p.agua:!!p.cosas?.includes(k);
+  if(p.agua){const[a,b]=p.agua.map(v=>new T.Vector3(...v)),d=b.clone().sub(a),q=cosas?.pistola;if(q){q.position.copy(a);q.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),d.clone().normalize())}
+    if(!agua){agua=new T.InstancedMesh(new T.CapsuleGeometry(.0011,.02,3,8),new T.MeshPhysicalMaterial({color:0xe9f4fb,roughness:.03,transparent:true,opacity:.5,clearcoat:1,envMapIntensity:2,depthWrite:false}),1100);agua.frustumCulled=false;agua.g=Array.from({length:1100},()=>[Math.random(),Math.sqrt(Math.random()),Math.random()*6.283,.7+Math.random()*.6]);sc.add(agua)}
+    agua.a=a;agua.d=d;agua.visible=true;riega(0)}else if(agua)agua.visible=false;pide()}
+// gotas del chorro: salen en cono y caen
+const _q=new T.Quaternion,_w=new T.Vector3,_u=new T.Vector3,_s=new T.Vector3,_Y=new T.Vector3(0,1,0);
+function riega(dt){const L=agua.d.length(),f=agua.d.clone().normalize(),x=new T.Vector3(1,0,0).cross(f).normalize(),y=new T.Vector3().crossVectors(f,x);agua.g.forEach((g,i)=>{g[0]=(g[0]+dt*1.7*g[3])%1;const t=g[0],R=.011*g[1]+.33*L*g[1]*t,c=Math.cos(g[2]),z=Math.sin(g[2]);
+    _w.copy(agua.a).addScaledVector(f,L*1.12*t).addScaledVector(x,R*c).addScaledVector(y,R*z);_w.y-=.09*t*t;_u.copy(f).multiplyScalar(L).addScaledVector(x,.33*L*g[1]*c).addScaledVector(y,.33*L*g[1]*z);_u.y-=.18*t;_q.setFromUnitVectors(_Y,_u.normalize());const k=.55+t*.9;M.compose(_w,_q,_s.set(k,t>.93?.25:.6+t*.8,k));agua.setMatrixAt(i,M)});agua.instanceMatrix.needsUpdate=true}
+function ambiente(dt){const q=modo==='limpieza'?alzaM:0;if(alza!==q){alza+=(q-alza)*(1-Math.exp(-dt*4));if(Math.abs(q-alza)<5e-4)alza=q;piso.f.position.y=SUELO-.0005-alza;piso.s.position.y=SUELO-alza;const k=alza/.3;piso.s.material.opacity=Math.max(0,1-E*4)*(1-.72*k);piso.s.scale.setScalar(1+.3*k);const c=sun.shadow.camera,b=1.1+.45*k;c.left=c.bottom=-b;c.right=c.top=b;c.updateProjectionMatrix();if(cosas?.atril?.visible){cosas.atril.position.y=.3-alza}pide()}
+  if(agua?.visible&&!still){riega(dt);pide()}}
+const NOM={citrus:'Weldtite Citrus',quix:'Quix',dry:'Dry Lube',pasta:'Pasta de carbono',morado:'Cepillo morado',chico:'Cepillo chico',raspador:'Raspador',ancho:'Cepillo naranjo',negro:'Cepillo negro',alambre:'Escobilla de alambre',guante:'Guante',limpiacadenas:'Limpiacadenas',atril:'Atril HardPro H04'};
+const foto=k=>`<span class="foto" role="img" aria-label="${NOM[k]}" title="${NOM[k]}" style="background-position-x:${FOTOS.indexOf(k)/(FOTOS.length-1)*100}%"></span>`;
+const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function irPaso(i,ya){paso=Math.max(0,Math.min(PASOS.length-1,i));const p=PASOS[paso],ult=PASOS.length-1,n=ult-1;
+  $('#cuerpo').innerHTML=(paso&&paso<ult?`<p class="m">Paso ${paso} de ${n}</p>`:'')+`<h2 tabindex="-1">${esc(p.t)}</h2><p class="m">${esc(p.m)}</p>`+(p.u?`<p class="u">${esc(p.u)}</p>`:'')
+    +(p.foto?'<div class="fotos">'+p.foto.map(foto).join('')+'</div>':'')
+    +(p.h?'<ul>'+p.h.map((t,j)=>`<li><label><input type="checkbox" id="t${paso}-${j}"${hechos[paso+'-'+j]?' checked':''}><span>${esc(t)}</span></label></li>`).join('')+'</ul>':'')
+    +(p.h2||[]).map(t=>`<p>${esc(t)}</p>`).join('')+(p.nota?`<div class="nota"><b>${esc(p.nota[0])}</b>${esc(p.nota[1])}</div>`:'')
+    +(p.tablas||[]).map(([t,f])=>`<h3>${esc(t)}</h3><dl>${f.map(([a,b,c])=>`<div${f.some(x=>x[2])?' class="cf"':''}>${c?foto(c):f.some(x=>x[2])?'<i></i>':''}<dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`).join('');
+  $('#cuerpo').scrollTop=0;$('#avance i').style.width=paso/ult*100+'%';$('#prev').disabled=!paso;$('#sig').textContent=!paso?'Empezar':paso===ult?'Terminar y borrar marcas':'Siguiente';
+  bolsa.del.visible=p.bolsa==='ambos';bolsa.tras.visible=!!p.bolsa;
+  monta(p);
+  marca(p.partes);armaPin(p.pin||[]);
+  const ch=angosto(),[a,b]=p.ver,t=new T.Vector3(...b),c=new T.Vector3(...a),libreX=ch?1:(innerWidth-424)/innerWidth,libreY=ch?.44:1,k=Math.max(1,1.12/(cam.aspect*libreX/libreY))/(ch?1:1)*(ch?1/libreY*.8:1);
+  c.sub(t).multiplyScalar(k);const D=c.length(),ty=Math.tan(rad(cam.fov)/2),f=c.clone().normalize(),rr=new T.Vector3(0,1,0).cross(f).normalize(),u=new T.Vector3().crossVectors(f,rr);
+  // corre la mira para que la bici quede centrada en el espacio que deja el panel
+  t.addScaledVector(rr,(1-libreX)*D*ty*cam.aspect);if(ch)t.addScaledVector(u,-(1-libreY-.1)*D*ty);c.add(t);
+  if(ya||still){vuelo=null;cam.position.copy(c);oc.target.copy(t);pide()}else vuelo={t:0,p0:cam.position.clone(),q0:oc.target.clone(),p:c,q:t}}
+function armaPin(L){const lab=$('#lab');lab.querySelectorAll('button').forEach(b=>b.remove());rot=[];$('#lab svg').innerHTML='';lab.hidden=!L.length;lab.style.opacity=1;if(!L.length)return;pin=L.map(q=>{const b=document.createElement('button');b.textContent=q[3];b.tabIndex=-1;b.style.pointerEvents='none';lab.append(b);return{b,v:new T.Vector3(q[0],q[1],q[2]),w:b.offsetWidth}});pide()}
+let pin=[];
+function rotulaPin(){let h='';for(const p of pin){const v=p.v.clone().project(cam),x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight,bx=Math.max(12,Math.min((angosto()?innerWidth:innerWidth-424)-p.w-12,x-p.w/2)),by=y+44;p.b.style.transform=`translate(${bx}px,${by}px)`;h+=`<path d="M${x} ${y}V${by}" style="stroke-opacity:1"/><circle cx="${x}" cy="${y}" r="5" style="fill:var(--acc)"/>`}$('#lab svg').innerHTML=h}
+$('#cuerpo').addEventListener('change',e=>{if(e.target.id[0]!=='t')return;hechos[e.target.id.slice(1)]=e.target.checked;guarda()});
+const guarda=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(hechos))}catch{}};
+const pasa=i=>{irPaso(i);$('#cuerpo h2').focus({preventScroll:true})};
+$('#prev').onclick=()=>pasa(paso-1);$('#sig').onclick=()=>{if(paso===PASOS.length-1){hechos={};guarda();pasa(0)}else pasa(paso+1)};
+
+/* ---------- Modos ---------- */
+function cambia(m,ya){if(m===modo&&!ya)return;const antes=modo;modo=m;elige(null);vuelo=null;document.querySelectorAll('#modos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  $('#pie1').hidden=m!=='explorar';$('#pie2').hidden=m!=='desarmar';$('#paso').hidden=m!=='limpieza';$('#lab').hidden=m!=='desarmar';$('#txt').hidden=m==='limpieza';$('#txt').style.opacity=1;titulo=true;rot=[];pin=[];$('#lab svg').innerHTML='';$('#lab').querySelectorAll('button').forEach(b=>b.remove());
+  if(m!=='limpieza'){for(const k in bolsa)bolsa[k].visible=false;if(cosas)for(const k in cosas)cosas[k].visible=false;if(agua)agua.visible=false;alza+=1e-4}
+  oc.enableZoom=true;oc.touches.ONE=m==='desarmar'?-1:T.TOUCH.ROTATE;oc.maxPolarAngle=m==='desarmar'?Math.PI:1.62;
+  if(m!=='explorar'){$('#man').value=0;$('#man').oninput({target:$('#man')});pedalea=false;$('#ped').setAttribute('aria-pressed',false)}
+  if(m==='explorar'){$('#txt').innerHTML='<h1>Polygon Strattos 7 Di2</h1><p>Smoke Brown Gloss, talla S. Toca una parte para ver qué es.</p>';ver('Completa',ya&&antes===m)}
+  if(m==='desarmar'){s=sMeta=0;capAct=-1;caps=null;guia=1;$('#tiempo').value=0}
+  if(m==='limpieza')irPaso(paso,ya&&antes===m);pide()}
+$('#modos').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{history.replaceState(null,'',b.dataset.m==='explorar'?location.pathname+location.search:'#'+b.dataset.m)}catch{}cambia(b.dataset.m)};
+function ruta0(){const h=location.hash.slice(1);cambia(['desarmar','limpieza'].includes(h)?h:'explorar',true)}
+
+// tocar una parte
+const rc=new T.Raycaster; let abajo=null; const brillo=[];
+cv.addEventListener('pointerdown',e=>{abajo=[e.clientX,e.clientY];vuelo=null});
+cv.addEventListener('pointerup',e=>{if(!abajo||Math.hypot(e.clientX-abajo[0],e.clientY-abajo[1])>6)return;
+  // si el toque cae en un hueco, busca alrededor: rayos y cadena son muy finos
+  const t=e.pointerType==='mouse'?5:11; let h; for(const[x,y]of[[0,0],[t,0],[-t,0],[0,t],[0,-t]]){rc.setFromCamera(new T.Vector2((e.clientX+x)/innerWidth*2-1,1-(e.clientY+y)/innerHeight*2),cam);h=rc.intersectObjects([bici,...inst],true).find(i=>i.object.userData.pz?.v>.5);if(h)break}
+  if(modo==='desarmar')elige(h&&E>.5?h.object.userData.pz.id:null,true);else if(modo==='explorar')elige(h&&h.object.userData.pz.clave)});
+let luz=0; // la marca de los pasos dura unos segundos y se apaga
+function limpia(){luz=0;for(const[o,m]of brillo)o.material=m;brillo.length=0}
+function enciende(p,k){p.o.traverse(o=>{if(!o.isMesh)return;brillo.push([o,o.material]);const v=o.material;o.material=v.clone();o.material.userData={};prepara(o.material);o.material.emissive=new T.Color(0xd2541f);o.material.emissiveIntensity=k;o.material.emissiveMap=null})}
+// marca partes por ficha o por comienzo del id
+function marca(L){limpia();for(const p of piezas)if(L.some(k=>k===p.clave||p.id.startsWith(k)))enciende(p,.2);if(brillo.length)luz=3.4;pide()}
+const dl=L=>L?.length?'<dl>'+L.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')+'</dl>':'';
+function elige(k,pieza){const i=$('#info'),antes=i.hidden,alto=i.offsetHeight;limpia();sel=k;pide();i.hidden=!k;
+  for(const R of rot){R.b.setAttribute('aria-pressed',R.id===k);R.l?.setAttribute('aria-pressed',R.id===k);if(R.id===k&&R.l)R.l.scrollIntoView({inline:'center',block:'nearest',behavior:still?'auto':'smooth'})}
+  if(k){const L=piezas.filter(p=>(pieza?p.id:p.clave)===k),clave=/^Rueda/.test(CAPITULOS[capAct]?.rot?.[k]||'')&&pieza?'rueda':L[0].clave,d=PARTES[clave],c=CONJ[clave]||{},n=PIEZAS[k],
+      // en la vista completa cada rótulo es un conjunto; en los demás capítulos, una pieza
+      junto=!pieza||!!CAPITULOS[capAct]?.rot?.[k],f=junto?{}:ficha(k),ojo=f.o||c.o,fu=[...new Set([...f.f||[],...c.f||[]])];
+    $('#ficha').innerHTML=`<h2 tabindex="-1">${esc(junto?(pieza&&CAPITULOS[capAct].rot[k])||d[0]:n[0]+(n[2]?' ×'+n[2]:''))}</h2><span class="sub">${esc(junto?d[1]:d[0]===n[0]?d[1]:d[0]+' · '+d[1])}</span><p>${esc(f.q||d[2])}</p>`
+      +dl(f.d)+(f.d&&c.d?`<h3>Del conjunto: ${esc(d[0].toLowerCase().replace('di2','Di2'))}</h3>`:'')+dl(c.d)+(ojo?`<div class="nota"><b>Ojo con esto</b>${esc(ojo)}</div>`:'')
+      +(fu.length?'<p class="fu">Fuentes: '+fu.map(x=>`<a href="${FUENTES[x][1]}" target="_blank" rel="noopener">${esc(FUENTES[x][0])}</a>`).join(', ')+'</p>':'');
+    $('#ficha').scrollTop=0;const q=rot.findIndex(R=>R.id===k);$('#nav3').hidden=q<0;$('#nav3 span').textContent=`${q+1} de ${rot.length}`;L.forEach(p=>enciende(p,.2));luz=2.4}
+  if(modo==='desarmar'&&(antes!==i.hidden||(angosto()&&alto!==i.offsetHeight))){caps=null;pide()}}
+const salta=n=>{const q=rot.findIndex(R=>R.id===sel);if(q>=0)elige(rot[(q+n+rot.length)%rot.length].id,true)};
+$('#fant').onclick=()=>salta(-1);$('#fsig').onclick=()=>salta(1);
+$('#cerrar').onclick=()=>elige(null);
+addEventListener('keydown',e=>{if(e.key==='Escape')elige(null)});
+
+$('#vistas').innerHTML=Object.keys(VISTAS).map(k=>`<button aria-pressed="false">${k}</button>`).join('');
+$('#vistas').onclick=e=>{const b=e.target.closest('button');if(b){ver(b.textContent);b.scrollIntoView({inline:'center',block:'nearest',behavior:still?'auto':'smooth'})}};
+$('#ped').onclick=e=>{pedalea=!pedalea;e.target.setAttribute('aria-pressed',pedalea)};
+$('#man').oninput=e=>{N.Steer.quaternion.setFromAxisAngle(eje,rad(-e.target.value));pide()};
+$('#man').ondblclick=e=>{e.target.value=0;e.target.oninput(e)};
+talla();
+window.visor={ver,pon,cambia,irPaso,piezas,separa,get s(){return s},elige,cam,oc,N,pide,sc,r,sun,flip};
+inicia().catch(e=>{console.error(e);const l=$('#load span');if(l)l.textContent='No se pudo cargar el modelo. Recarga la página para intentarlo de nuevo.'});
 </script>
 </body>
 </html>
