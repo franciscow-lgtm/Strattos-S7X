@@ -61,6 +61,11 @@ input[type=range]{width:110px;height:44px;margin:0;accent-color:var(--ink)}
 #lab button.n[aria-pressed=true]{background:var(--acc)}
 #lista{display:none;gap:6px;overflow-x:auto;scrollbar-width:none;width:100%;padding:3px}
 #lista button{height:40px;font-size:14px;padding:0 12px}#lista b{color:var(--acc);margin-right:5px}#lista button[aria-pressed=true] b{color:inherit}
+/* plan */
+#cuerpo .fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;height:auto;min-height:56px;padding:9px 0;background:none;border-radius:0;border-top:1px solid var(--line);text-align:left;font-size:16px;line-height:1.35;align-items:center}
+#cuerpo .fila b{font-weight:600}#cuerpo .fila span{color:var(--soft);font-size:14px}#cuerpo .fila small{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--acc)}
+#cuerpo .reg{border-top:1px solid var(--line);margin-top:6px;padding:14px 0 6px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}#cuerpo .reg p{margin:0;flex:1 1 150px}#cuerpo .osc{background:var(--ink);color:#fff}#cuerpo .cla{background:#e6e0da}
+#cuerpo .fu{font-size:14px;color:var(--soft)}#cuerpo a{color:var(--acc)}
 /* limpieza */
 #paso{position:fixed;right:24px;top:84px;bottom:24px;width:min(400px,calc(100vw - 32px));background:var(--panel);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
 #cuerpo{overflow-y:auto;padding:20px 20px 8px;flex:1;overscroll-behavior:contain}
@@ -80,7 +85,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1
 #nav2 button{background:#e6e0da}#nav2 #sig{background:var(--ink);color:#fff;flex:1}#nav2 button:disabled{opacity:.4;cursor:default}
 #avance{height:4px;background:#1f1a171f;flex:none}#avance i{display:block;height:100%;background:var(--acc);transition:width .3s}
 @media(max-width:760px){#txt{padding:76px 16px 0}#txt p{font-size:15px}
-#modos{left:12px;right:12px;top:12px}#modos button{flex:1;padding:0 6px}
+#modos{left:12px;right:12px;top:12px}#modos button{flex:1 1 auto;padding:0 4px;font-size:clamp(13px,3.75vw,15px)}
 footer{padding:8px 13px 14px;gap:4px}.act{width:100%;justify-content:space-between}#info{top:auto;bottom:0;right:0;left:0;width:auto;max-height:46dvh;border-radius:18px 18px 0 0}#ficha{padding:16px 18px 12px}#nav3{padding:8px 14px 12px}
 .des #lista{display:flex}
 #paso{left:0;right:0;bottom:0;top:auto;width:auto;height:56%;border-radius:18px 18px 0 0}#cuerpo{padding:16px 18px 6px}#nav2{padding:10px 14px 14px}}
@@ -91,7 +96,7 @@ footer{padding:8px 13px 14px;gap:4px}.act{width:100%;justify-content:space-betwe
 <canvas id="c" tabindex="0" aria-label="Modelo 3D de la bicicleta. Arrastra para girar, pellizca o usa la rueda para acercar."></canvas>
 <div id="lab" aria-hidden="true" hidden><svg></svg></div>
 <header id="txt"><h1>Polygon Strattos 7 Di2</h1><p>Smoke Brown Gloss, talla S. Toca una parte para ver qué es.</p></header>
-<div id="modos" role="group" aria-label="Modo" hidden><button data-m="explorar">Explorar</button><button data-m="desarmar">Desarmar</button><button data-m="limpieza">Limpieza</button></div>
+<div id="modos" role="group" aria-label="Modo" hidden><button data-m="explorar">Explorar</button><button data-m="desarmar">Desarmar</button><button data-m="limpieza">Limpieza</button><button data-m="mantencion">Mantención</button></div>
 <aside id="info" aria-label="Ficha de la pieza" hidden><button id="cerrar" aria-label="Cerrar">×</button><div id="ficha"></div><div id="nav3"><button id="fant" aria-label="Pieza anterior">←</button><span></span><button id="fsig" aria-label="Pieza siguiente">→</button></div></aside>
 <footer id="pie1" hidden>
 <nav id="vistas" aria-label="Vistas"></nav>
@@ -101,13 +106,14 @@ footer{padding:8px 13px 14px;gap:4px}.act{width:100%;justify-content:space-betwe
 <div id="lista" role="group" aria-label="Piezas a la vista"></div>
 <div id="linea"><button id="ant" aria-label="Capítulo anterior">←</button><label for="tiempo"><input id="tiempo" type="range" min="0" value="0" step="0.001" aria-label="Desarmar y recorrer las piezas"></label><button id="sigc" aria-label="Capítulo siguiente">→</button></div>
 </footer>
-<section id="paso" aria-label="Limpieza paso a paso" hidden><div id="avance"><i></i></div><div id="cuerpo"></div><div id="nav2"><button id="prev">Anterior</button><button id="sig">Siguiente</button></div></section>
+<section id="paso" aria-label="Guía paso a paso" hidden><div id="avance"><i></i></div><div id="cuerpo"></div><div id="nav2"><button id="prev">Anterior</button><button id="sig">Siguiente</button></div></section>
 <div id="load"><span>Cargando la bici…</span><i></i></div>
 <script type="module">
 import * as T from './three.bundle.js';
 import {GRUPOS,PIEZAS,CAPITULOS} from './despiece.js';
 import {PASOS,FOTOS} from './limpieza.js';
 import {FUENTES,CONJ,ficha} from './fichas.js';
+import {PLAN} from './mantencion.js';
 const $=q=>document.querySelector(q), rad=T.MathUtils.degToRad, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // Ficha de cada parte. La clave es el prefijo del nombre del nodo en strattos.glb.
@@ -210,7 +216,7 @@ async function inicia(){
   for(const k in GRUPOS)if(N[k]&&k!=='Chain')grupos.push({o:N[k],p0:N[k].position.clone(),off:mm(GRUPOS[k])});
   for(const p of [...piezas,...grupos])p.dem=.38*(1-Math.min(1,p.off.length()/lejos));
   sc.add(bici); cadena(0); muestras(); bolsas(); r.compile(sc,cam);
-  $('#load').remove(); $('#modos').hidden=false; ver('Completa',true); addEventListener('resize',()=>{talla();caps=null;if(modo==='desarmar')guia=1;if(modo==='limpieza')irPaso(paso,true)}); ruta0(); addEventListener('hashchange',ruta0); requestAnimationFrame(cuadro);
+  $('#load').remove(); $('#modos').hidden=false; ver('Completa',true); addEventListener('resize',()=>{talla();caps=null;if(modo==='desarmar')guia=1;if(enGuia())irPaso(paso,true)}); ruta0(); addEventListener('hashchange',ruta0); requestAnimationFrame(cuadro);
 }
 // punto de la trayectoria (mm) -> escena (m)
 const P=new T.Vector3,Q=new T.Vector3,X=new T.Vector3,Y=new T.Vector3(0,0,-1),Z=new T.Vector3;
@@ -220,7 +226,7 @@ const M=new T.Matrix4;
 function cadena(d){for(const im of inst){for(let i=0;i<ruta.n/2;i++){pose((2*i+im.userData.par)*12.7+d,M);im.setMatrixAt(i,M.multiply(im.userData.l))}im.instanceMatrix.needsUpdate=true}}
 const eje=new T.Vector3(-Math.cos(rad(71.5)),Math.sin(rad(71.5)),0);
 let sentido=1,atras=0;
-function mueve(dt){const quiere=pedalea&&modo==='explorar'?1:modo==='limpieza'&&!still?.55*(PASOS[paso].gira||0):0;vel+=(quiere-vel)*(1-Math.exp(-dt*2.2));if(Math.abs(vel)<.002&&!quiere){vel=0;return}
+function mueve(dt){const quiere=pedalea&&modo==='explorar'?1:enGuia()&&!still?.55*(LISTAS[modo][paso].gira||0):0;vel+=(quiere-vel)*(1-Math.exp(-dt*2.2));if(Math.abs(vel)<.002&&!quiere){vel=0;return}
   const w=vel*4.6*dt;fase+=w;if(w<0)atras+=w;const t=ruta.teeth,mm=fase*50*12.7/(2*Math.PI),g=n=>-mm*2*Math.PI/(n*12.7);
   // al pedalear hacia atrás gira el cassette sobre el núcleo y la rueda queda quieta
   const libre=-atras*50/t.cog;N.Crank.rotation.z=-fase;N.RearWheel.rotation.z=N.FrontWheel.rotation.z=g(t.cog)-libre;N.Cassette.rotation.z=libre;N.PulleyG.rotation.z=-g(t.guide);N.PulleyT.rotation.z=g(t.tension);cadena(mm%ruta.L);pide()}
@@ -236,7 +242,7 @@ function cuadro(ms){requestAnimationFrame(cuadro);const dt=Math.min(.05,(ms-ant)
   if(luz>0){luz-=dt;if(luz<=0)limpia();else if(luz<1.2)for(const[o]of brillo)o.material.emissiveIntensity=luz/6;pide()}
   desarma(dt);ambiente(dt);oc.update();mueve(dt);
   if(modo==='explorar'){const lejos=cam.position.distanceTo(oc.target)>2;if(lejos!==titulo)$('#txt').style.opacity=+(titulo=lejos)}
-  if(sucio){sucio=false;r.render(sc,cam);if(!$('#lab').hidden)modo==='limpieza'?rotulaPin():rotulos()}}
+  if(sucio){sucio=false;r.render(sc,cam);if(!$('#lab').hidden)enGuia()?rotulaPin():rotulos()}}
 
 /* ---------- Desarmar ---------- */
 const mm=v=>new T.Vector3(v[0],v[2],-v[1]).multiplyScalar(.001),suave=x=>x*x*x*(x*(x*6-15)+10),FIN=CAPITULOS.length-1;
@@ -306,7 +312,7 @@ cv.addEventListener('pointermove',e=>{if(!dedo||modo!=='desarmar')return;const d
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{dedos.delete(e.pointerId);if(dedo){dedo=null;arrastra=false;quieto=.2}});
 
 /* ---------- Limpieza ---------- */
-let paso=0;const CLAVE='strattos-lavado',bolsa={};let hechos={};try{hechos=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
+const LISTAS={limpieza:PASOS,mantencion:PLAN},enGuia=()=>modo in LISTAS,pasos={limpieza:0,mantencion:0};let paso=0;const CLAVE='strattos-lavado',bolsa={};let hechos={};try{hechos=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
 // paño y bolsa sobre cada disco
 function bolsas(){const g=new T.SphereGeometry(1,220,110),a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),t=Math.atan2(y,x),R=Math.hypot(x,y),k=1+.04*Math.sin(t*5+z*3)*R+.03*Math.abs(Math.sin(t*11+z*7+R*5))*R+.014*Math.sin(t*31+R*17)*R;a.setXYZ(i,x*k,y*k*(1+.05*(y<0)),Math.sign(z)*Math.abs(z)**.55*(1+.2*Math.sin(t*7+R*11)*(1-R)+.16*Math.abs(Math.sin(t*9.5-R*9))+.07*Math.sin(t*26+R*21)+.05*Math.sin(t*47-R*33)))}g.computeVertexNormals();
   const m=new T.MeshPhysicalMaterial({color:0xf2f6f8,transparent:true,opacity:.34,roughness:.16,clearcoat:1,clearcoatRoughness:.12,side:T.DoubleSide,depthWrite:false,envMapIntensity:1.5}),li=new T.MeshStandardMaterial({color:0xb8461f,roughness:.75}),pa=new T.MeshStandardMaterial({color:0x8fb4c9,roughness:.95});
@@ -318,7 +324,7 @@ async function trae(){if(cosas)return;cosas={};const L=new T.GLTFLoader();L.setM
     const bu=new T.SphereGeometry(1,14,10),mb=new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.5,roughness:.06,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.5,depthWrite:true});
     for(const k in es){const a=es[k],n=a.length/4,im=new T.InstancedMesh(bu,mb,n);for(let i=0;i<n;i++){const[x,y,z,q]=a.slice(i*4,i*4+4).map(v=>v/2e4);im.setMatrixAt(i,M.makeScale(q,q,q).setPosition(x,z,-y))}im.frustumCulled=false;im.receiveShadow=true;if(!cosas[k]){cosas[k]=new T.Group;cosas[k].visible=false;sc.add(cosas[k])}cosas[k].add(im)}
     if(modo==='limpieza')monta(PASOS[paso])}catch(e){cosas=null;console.warn('atril.glb',e)}}
-function monta(p){alzaM=p.atril?.3:0;if(still)alza=alzaM;trae();if(cosas)for(const k in cosas)cosas[k].visible=k==='atril'?!!p.atril:k==='pistola'?!!p.agua:!!p.cosas?.includes(k);
+function monta(p){alzaM=p.atril?.3:0;if(still)alza=alzaM;if(modo==='limpieza')trae();if(cosas)for(const k in cosas)cosas[k].visible=k==='atril'?!!p.atril:k==='pistola'?!!p.agua:!!p.cosas?.includes(k);
   if(p.agua){const[a,b]=p.agua.map(v=>new T.Vector3(...v)),d=b.clone().sub(a),q=cosas?.pistola;if(q){q.position.copy(a);q.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),d.clone().normalize())}
     if(!agua){agua=new T.InstancedMesh(new T.CapsuleGeometry(.0011,.02,3,8),new T.MeshPhysicalMaterial({color:0xe9f4fb,roughness:.03,transparent:true,opacity:.5,clearcoat:1,envMapIntensity:2,depthWrite:false}),1100);agua.frustumCulled=false;agua.g=Array.from({length:1100},()=>[Math.random(),Math.sqrt(Math.random()),Math.random()*6.283,.7+Math.random()*.6]);sc.add(agua)}
     agua.a=a;agua.d=d;agua.visible=true;riega(0)}else if(agua)agua.visible=false;pide()}
@@ -331,13 +337,23 @@ function ambiente(dt){const q=modo==='limpieza'?alzaM:0;if(alza!==q){alza+=(q-al
 const NOM={citrus:'Weldtite Citrus',quix:'Quix',dry:'Dry Lube',pasta:'Pasta de carbono',morado:'Cepillo morado',chico:'Cepillo chico',raspador:'Raspador',ancho:'Cepillo naranjo',negro:'Cepillo negro',alambre:'Escobilla de alambre',guante:'Guante',limpiacadenas:'Limpiacadenas',atril:'Atril HardPro H04'};
 const foto=k=>`<span class="foto" role="img" aria-label="${NOM[k]}" title="${NOM[k]}" style="background-position-x:${FOTOS.indexOf(k)/(FOTOS.length-1)*100}%"></span>`;
 const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function irPaso(i,ya){paso=Math.max(0,Math.min(PASOS.length-1,i));const p=PASOS[paso],ult=PASOS.length-1,n=ult-1;
-  $('#cuerpo').innerHTML=(paso&&paso<ult?`<p class="m">Paso ${paso} de ${n}</p>`:'')+`<h2 tabindex="-1">${esc(p.t)}</h2><p class="m">${esc(p.m)}</p>`+(p.u?`<p class="u">${esc(p.u)}</p>`:'')
+// fechas del plan: {id:[última, anterior]} como 'AAAA-MM-DD'
+const CLAVE2='strattos-plan';let fechas={};try{fechas=JSON.parse(localStorage.getItem(CLAVE2))||{}}catch{}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),deIso=t=>new Date(t+'T12:00');
+const bonita=d=>d.toLocaleDateString('es-CL',{day:'numeric',month:'long',...(d.getFullYear()!==new Date().getFullYear()&&{year:'numeric'})});
+function mas(t,m){const d=deIso(t),dia=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+m);d.setDate(Math.min(dia,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return d}
+function estado(p){const u=fechas[p.id]?.[0];if(!u)return'';if(p.una)return'Hecha el '+bonita(deIso(u));if(!p.meses)return'Última vez: '+bonita(deIso(u));const d=mas(u,p.meses);return(iso(d)<=iso(new Date())?'Te toca desde el ':'Próxima: ')+bonita(d)}
+const registro=p=>{const u=fechas[p.id]?.[0],hoy=u===iso(new Date());return`<div class="reg"><p>${u?(p.una?'':'Última vez: '+bonita(deIso(u))+'. ')+(p.meses||p.una?estado(p)+'.':''):'Todavía no lo has marcado.'}</p><button data-hoy="${p.id}" class="${hoy?'cla':'osc'}">${hoy?'Deshacer':'Lo hice hoy'}</button></div>`};
+const resumen=()=>[['Lo haces tú',p=>/^Lo haces/.test(p.u)],['En el taller',p=>/^En el/.test(p.u)],['Para tener a mano',p=>!p.u]].map(([t,q])=>`<h3>${t}</h3>`+PLAN.map((p,i)=>i&&q(p)?`<button class="fila" data-ir="${i}"><b>${esc(p.t)}</b><span>${esc(p.c)}</span>${p.id&&estado(p)?`<small>${estado(p)}</small>`:''}</button>`:'').join('')).join('');
+function irPaso(i,ya){const PASOS=LISTAS[modo],plan=modo==='mantencion';paso=pasos[modo]=Math.max(0,Math.min(PASOS.length-1,i));const p=PASOS[paso],ult=PASOS.length-1,n=ult-1;
+  $('#cuerpo').innerHTML=(!plan&&paso&&paso<ult?`<p class="m">Paso ${paso} de ${n}</p>`:'')+`<h2 tabindex="-1">${esc(p.t)}</h2><p class="m">${esc(p.m)}</p>`+(p.u?`<p class="u">${esc(p.u)}</p>`:'')
     +(p.foto?'<div class="fotos">'+p.foto.map(foto).join('')+'</div>':'')
-    +(p.h?'<ul>'+p.h.map((t,j)=>`<li><label><input type="checkbox" id="t${paso}-${j}"${hechos[paso+'-'+j]?' checked':''}><span>${esc(t)}</span></label></li>`).join('')+'</ul>':'')
-    +(p.h2||[]).map(t=>`<p>${esc(t)}</p>`).join('')+(p.nota?`<div class="nota"><b>${esc(p.nota[0])}</b>${esc(p.nota[1])}</div>`:'')
-    +(p.tablas||[]).map(([t,f])=>`<h3>${esc(t)}</h3><dl>${f.map(([a,b,c])=>`<div${f.some(x=>x[2])?' class="cf"':''}>${c?foto(c):f.some(x=>x[2])?'<i></i>':''}<dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`).join('');
-  $('#cuerpo').scrollTop=0;$('#avance i').style.width=paso/ult*100+'%';$('#prev').disabled=!paso;$('#sig').textContent=!paso?'Empezar':paso===ult?'Terminar y borrar marcas':'Siguiente';
+    +(plan&&p.h2||[]).map(t=>`<p>${esc(t)}</p>`).join('')+(p.h?'<ul>'+p.h.map((t,j)=>`<li><label><input type="checkbox" id="t${paso}-${j}"${!plan&&hechos[paso+'-'+j]?' checked':''}><span>${esc(t)}</span></label></li>`).join('')+'</ul>':'')
+    +(p.id?registro(p):'')+(p.ir?`<p><button class="cla" data-modo="${p.ir[1]}">${esc(p.ir[0])}</button></p>`:'')+(!plan&&p.h2||[]).map(t=>`<p>${esc(t)}</p>`).join('')+(p.nota?`<div class="nota"><b>${esc(p.nota[0])}</b>${esc(p.nota[1])}</div>`:'')
+    +(p.tablas||[]).map(([t,f])=>`<h3>${esc(t)}</h3><dl>${f.map(([a,b,c])=>`<div${f.some(x=>x[2])?' class="cf"':''}>${c?foto(c):f.some(x=>x[2])?'<i></i>':''}<dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`).join('')
+    +(plan&&!paso?resumen():'')+(p.f?'<p class="fu">Fuentes: '+p.f.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(', ')+'. Los intervalos son guías generales: si tu taller o el fabricante dicen otra cosa, mandan ellos.</p>':'');
+  $('#nav2').hidden=plan&&!paso;$('#avance').hidden=plan;$('#prev').textContent=plan?'Volver al plan':'Anterior';
+  $('#cuerpo').scrollTop=0;$('#avance i').style.width=paso/ult*100+'%';$('#prev').disabled=!paso;$('#sig').textContent=plan?'Siguiente':!paso?'Empezar':paso===ult?'Terminar y borrar marcas':'Siguiente';
   bolsa.del.visible=p.bolsa==='ambos';bolsa.tras.visible=!!p.bolsa;
   monta(p);
   marca(p.partes);armaPin(p.pin||[]);
@@ -349,22 +365,25 @@ function irPaso(i,ya){paso=Math.max(0,Math.min(PASOS.length-1,i));const p=PASOS[
 function armaPin(L){const lab=$('#lab');lab.querySelectorAll('button').forEach(b=>b.remove());rot=[];$('#lab svg').innerHTML='';lab.hidden=!L.length;lab.style.opacity=1;if(!L.length)return;pin=L.map(q=>{const b=document.createElement('button');b.textContent=q[3];b.tabIndex=-1;b.style.pointerEvents='none';lab.append(b);return{b,v:new T.Vector3(q[0],q[1],q[2]),w:b.offsetWidth}});pide()}
 let pin=[];
 function rotulaPin(){let h='';for(const p of pin){const v=p.v.clone().project(cam),x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight,bx=Math.max(12,Math.min((angosto()?innerWidth:innerWidth-424)-p.w-12,x-p.w/2)),by=y+44;p.b.style.transform=`translate(${bx}px,${by}px)`;h+=`<path d="M${x} ${y}V${by}" style="stroke-opacity:1"/><circle cx="${x}" cy="${y}" r="5" style="fill:var(--acc)"/>`}$('#lab svg').innerHTML=h}
-$('#cuerpo').addEventListener('change',e=>{if(e.target.id[0]!=='t')return;hechos[e.target.id.slice(1)]=e.target.checked;guarda()});
+$('#cuerpo').addEventListener('change',e=>{if(e.target.id[0]!=='t'||modo!=='limpieza')return;hechos[e.target.id.slice(1)]=e.target.checked;guarda()});
 const guarda=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(hechos))}catch{}};
 const pasa=i=>{irPaso(i);$('#cuerpo h2').focus({preventScroll:true})};
-$('#prev').onclick=()=>pasa(paso-1);$('#sig').onclick=()=>{if(paso===PASOS.length-1){hechos={};guarda();pasa(0)}else pasa(paso+1)};
+$('#cuerpo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.ir)pasa(+d.ir);else if(d.modo)$(`#modos [data-m=${d.modo}]`).click();
+  else if(d.hoy){const k=d.hoy,hoy=iso(new Date()),v=fechas[k];if(v?.[0]===hoy){if(v[1])fechas[k]=[v[1]];else delete fechas[k]}else fechas[k]=[hoy,v?.[0]];try{localStorage.setItem(CLAVE2,JSON.stringify(fechas))}catch{}
+    const q=b.closest('.reg');q.outerHTML=registro(PLAN[paso]);$('#cuerpo [data-hoy]').focus()}});
+$('#prev').onclick=()=>pasa(modo==='mantencion'?0:paso-1);$('#sig').onclick=()=>{if(modo==='mantencion')pasa(paso===PLAN.length-1?0:paso+1);else if(paso===PASOS.length-1){hechos={};guarda();pasa(0)}else pasa(paso+1)};
 
 /* ---------- Modos ---------- */
 function cambia(m,ya){if(m===modo&&!ya)return;const antes=modo;modo=m;elige(null);vuelo=null;document.querySelectorAll('#modos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
-  $('#pie1').hidden=m!=='explorar';$('#pie2').hidden=m!=='desarmar';$('#paso').hidden=m!=='limpieza';$('#lab').hidden=m!=='desarmar';$('#txt').hidden=m==='limpieza';$('#txt').style.opacity=1;titulo=true;rot=[];pin=[];$('#lab svg').innerHTML='';$('#lab').querySelectorAll('button').forEach(b=>b.remove());
+  $('#pie1').hidden=m!=='explorar';$('#pie2').hidden=m!=='desarmar';$('#paso').hidden=!enGuia();$('#lab').hidden=m!=='desarmar';$('#txt').hidden=enGuia();$('#txt').style.opacity=1;titulo=true;rot=[];pin=[];$('#lab svg').innerHTML='';$('#lab').querySelectorAll('button').forEach(b=>b.remove());
   if(m!=='limpieza'){for(const k in bolsa)bolsa[k].visible=false;if(cosas)for(const k in cosas)cosas[k].visible=false;if(agua)agua.visible=false;alza+=1e-4}
   oc.enableZoom=true;oc.touches.ONE=m==='desarmar'?-1:T.TOUCH.ROTATE;oc.maxPolarAngle=m==='desarmar'?Math.PI:1.62;
   if(m!=='explorar'){$('#man').value=0;$('#man').oninput({target:$('#man')});pedalea=false;$('#ped').setAttribute('aria-pressed',false)}
   if(m==='explorar'){$('#txt').innerHTML='<h1>Polygon Strattos 7 Di2</h1><p>Smoke Brown Gloss, talla S. Toca una parte para ver qué es.</p>';ver('Completa',ya&&antes===m)}
   if(m==='desarmar'){s=sMeta=0;capAct=-1;caps=null;guia=1;$('#tiempo').value=0}
-  if(m==='limpieza')irPaso(paso,ya&&antes===m);pide()}
+  if(enGuia())irPaso(m==='mantencion'&&antes!==m?0:pasos[m],ya&&antes===m);pide()}
 $('#modos').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{history.replaceState(null,'',b.dataset.m==='explorar'?location.pathname+location.search:'#'+b.dataset.m)}catch{}cambia(b.dataset.m)};
-function ruta0(){const h=location.hash.slice(1);cambia(['desarmar','limpieza'].includes(h)?h:'explorar',true)}
+function ruta0(){const h=location.hash.slice(1);cambia(['desarmar','limpieza','mantencion'].includes(h)?h:'explorar',true)}
 
 // tocar una parte
 const rc=new T.Raycaster; let abajo=null; const brillo=[];
