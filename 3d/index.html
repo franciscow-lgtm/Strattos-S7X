@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Strattos en 3D</title>
+<meta name="claude:search" content="Modelo 3D interactivo de una bicicleta de ruta Polygon Strattos 7 Di2 color Smoke Brown Gloss. Se gira y acerca con el dedo o el mouse, se elige una vista, se pedalea, se gira el manubrio y se toca cada parte para ver qué componente es.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1f1a17;--soft:#4f463f;--acc:#8f3a18;--panel:#f6f3f0;--line:#1f1a1726}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#bdb5ae;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-3px}
+header{transition:opacity .4s;position:fixed;left:0;top:0;padding:20px 24px;pointer-events:none;max-width:min(370px,80vw)}
+h1{font:700 clamp(26px,4.2vw,42px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--soft);font-weight:500}
+footer{position:fixed;left:0;right:0;bottom:0;padding:12px 24px 18px;display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;pointer-events:none}
+footer>*{pointer-events:auto}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:100%;scrollbar-width:none;padding:3px}
+button{font:500 15px/1 Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:0;border-radius:10px;height:44px;padding:0 15px;cursor:pointer;flex:none}
+button:hover{background:#fff}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.act{display:flex;gap:14px;align-items:center;padding:3px}
+label{background:var(--panel);border-radius:10px;padding:0 14px;height:44px;display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px}
+input[type=range]{width:110px;height:44px;margin:0;accent-color:var(--ink)}
+#info{position:fixed;right:24px;top:24px;width:min(320px,calc(100vw - 32px));background:var(--panel);border-radius:14px;padding:16px 18px;transition:opacity .2s,transform .2s}
+#info[hidden]{display:none}
+#info h2{font:600 20px/1.15 'Space Grotesk',sans-serif;margin:0 40px 4px 0}
+#info b{display:block;font-weight:600;color:var(--acc);font-size:15px}
+#info p{margin:8px 0 0;font-size:15px;color:var(--soft)}
+#info button{position:absolute;right:6px;top:6px;width:44px;padding:0;background:none;font-size:22px}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;font-weight:500;text-align:center;padding:20px}
+#load i{display:block;width:220px;height:4px;border-radius:2px;background:#1f1a1733;overflow:hidden}
+#load i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--ink)}
+@media(max-width:700px){header{padding:16px}footer{padding:8px 13px 14px;gap:4px}.act{width:100%;justify-content:space-between}#info{top:auto;bottom:128px;right:16px;left:16px;width:auto}input[type=range]{width:110px}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Modelo 3D de la bicicleta. Arrastra para girar, pellizca o usa la rueda para acercar."></canvas>
+<header><h1>Polygon Strattos 7 Di2</h1><p id="sub">Smoke Brown Gloss, talla M. Toca una parte para ver qué es.</p></header>
+<aside id="info" aria-live="polite" hidden><button id="cerrar" aria-label="Cerrar">×</button><h2></h2><b></b><p></p></aside>
+<footer hidden>
+<nav aria-label="Vistas"></nav>
+<div class="act"><button id="ped" aria-pressed="false">Pedalear</button><label for="man">Manubrio <input id="man" type="range" min="-35" max="35" value="0"></label></div>
+</footer>
+<div id="load"><span>Cargando la bici…</span><i></i></div>
+<script type="module">
+import * as T from './three.bundle.js';
+const $=q=>document.querySelector(q), rad=T.MathUtils.degToRad, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Ficha de cada parte. La clave es el prefijo del nombre del nodo en strattos.glb.
+const PARTES={
+cuadro:['Cuadro','Carbono, talla M','Stack 555 mm, reach 378 mm, vainas de 415 mm. Cableado interno.'],
+horquilla:['Horquilla','Carbono, cónica 1-1/8" a 1-1/2"','Sostiene la rueda delantera y gira con el manubrio.'],
+ejes:['Eje pasante','12×100 mm adelante, 12×142 mm atrás','Se desatornilla para sacar la rueda.'],
+cubierta:['Cubierta','Schwalbe One Addix, 700×30C','Preparada para tubeless (TLE).'],
+llanta:['Llanta y rayos','Aluminio, perfil 30 mm, 24 rayos','Doble pared, preparada para tubeless.'],
+rotor:['Disco de freno','160 mm, center lock','No lo toques con los dedos: la grasa reduce el frenado.'],
+buje:['Maza (buje)','Aluminio, 24 rayos','El centro de la rueda, donde están los rodamientos.'],
+cassette:['Cassette','Shimano 105 CS-R7101, 11-34','12 piñones: 11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30 y 34 dientes.'],
+pedalier:['Pedalier','Pressfit BB86','Los rodamientos donde giran las bielas.'],
+bielas:['Bielas','Shimano 105 FC-R7100','Transmiten tu fuerza a los platos. Los pedales se compran aparte.'],
+platos:['Platos','50/34 dientes','El grande para plano, el chico para subir.'],
+cadena:['Cadena','Shimano 12 velocidades','Límpiala y lubrícala cada 150 a 300 km.'],
+cambio:['Cambio trasero','Shimano 105 Di2 RD-R7150','Electrónico. Aquí está el puerto para cargar la batería.'],
+desviador:['Desviador','Shimano 105 Di2 FD-R7150','Mueve la cadena entre los dos platos.'],
+freno:['Cáliper de freno','Shimano 105 BR-R7170, flat mount','Hidráulico: aprieta las pastillas contra el disco.'],
+manillas:['Manillas','Shimano 105 Di2 ST-R7170','La palanca frena, los botones cambian.'],
+potencia:['Potencia (tee)','110 mm, 7°','Une el manubrio con la horquilla.'],
+manubrio:['Manubrio','Polygon Expert, 400 mm','Abrazadera de 31,8 mm.'],
+tija:['Tija','Polygon Expert, 27,2 × 350 mm','Regula la altura del sillín.'],
+sillin:['Sillín','Polygon / Link','Se ajusta adelante y atrás por los rieles.']};
+// Vistas: posición de cámara y punto de mira, en metros (origen en el eje pedalier, x hacia adelante, y arriba, z lado transmisión)
+const VISTAS={Completa:[[1.3,.6,2.5],[.09,.19,0]],Lateral:[[.09,.24,3.0],[.09,.19,0]],Transmisión:[[-.02,.2,.95],[-.19,.05,.03]],'Cambio Di2':[[-.68,.02,.42],[-.41,.02,.05]],Cockpit:[[.98,.95,.62],[.45,.56,0]],Frenos:[[1.0,.24,-.52],[.57,.1,-.03]],Sillín:[[-.75,1.02,.6],[-.18,.66,0]]};
+
+const cv=$('#c'), r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:false});
+r.toneMapping=T.NeutralToneMapping; r.toneMappingExposure=1; r.shadowMap.enabled=true; r.shadowMap.type=T.PCFShadowMap;
+const sc=new T.Scene(), cam=new T.PerspectiveCamera(30,1,.02,40), oc=new T.OrbitControls(cam,cv);
+Object.assign(oc,{enableDamping:true,dampingFactor:.07,minDistance:.22,maxDistance:12,maxPolarAngle:1.62,zoomToCursor:true});
+
+// Estudio: cajas de luz que se reflejan en el barniz
+{ const e=new T.Scene(), box=(x,y,z,w,h,k,c=0xffffff)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,.2,0);e.add(m)};
+  e.add(new T.Mesh(new T.SphereGeometry(20,32,16),new T.ShaderMaterial({side:T.BackSide,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){float t=smoothstep(-.35,.75,p.y);vec3 c=mix(vec3(.20,.19,.19),vec3(.10,.10,.105),t);gl_FragColor=vec4(c,1.);}'})));
+  box(0,5,3.2,9,.8,17,0xfff8f2); box(0,6,-1.5,8,2,6); box(-7,2.4,1,1.2,5,7); box(7,2.4,1,1.2,5,7,0xfff3e6); box(0,3.4,-7,10,.9,11); box(0,3.0,7.5,10,.7,13); box(-3.5,.9,8,.5,3,4); box(4.5,.9,7,.5,3,4);
+  const p=new T.PMREMGenerator(r); sc.environment=p.fromScene(e,.015,.1,50).texture; }
+const sun=new T.DirectionalLight(0xfff4e8,1.5); sun.position.set(.7,2.6,1.6); sun.target.position.set(.1,.1,0); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=5; sun.shadow.bias=-.0004; sun.shadow.normalBias=.006;
+Object.assign(sun.shadow.camera,{left:-1.1,right:1.1,top:1,bottom:-1,near:1,far:5}); sc.add(sun,sun.target);
+
+// Fondo infinito y piso
+const SUELO=-.269;
+sc.background=new T.Color(0xbdb5ae);
+{ const g=new T.Mesh(new T.SphereGeometry(18,48,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,toneMapped:false,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 p;void main(){float t=clamp(p.y*1.5+.12,0.,1.);vec3 c=mix(vec3(.800,.772,.745),vec3(.655,.618,.585),t);c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.2)))*43758.5)-.5)/255.;gl_FragColor=vec4(c,1.);}`})); g.renderOrder=-9; sc.add(g);
+  const s=new T.Mesh(new T.PlaneGeometry(2.4,1.2),new T.MeshBasicMaterial({map:new T.TextureLoader().load('sombra.png'),transparent:true,depthWrite:false,color:0x140d0a,opacity:1,toneMapped:false})); s.rotation.x=-Math.PI/2; s.position.set(.09,SUELO,0); sc.add(s);
+  const f=new T.Mesh(new T.PlaneGeometry(6,6),new T.ShadowMaterial({opacity:.2,color:0x1c1410})); f.rotation.x=-Math.PI/2; f.position.y=SUELO-.0005; f.receiveShadow=true; sc.add(f); }
+
+let bici,N={},links=[],inst=[],ruta,fase=0,vel=0,pedalea=false,sel=null,vuelo=null,sucio=true;
+const pide=()=>{sucio=true};
+oc.addEventListener('change',pide);
+
+// Smoke Brown Gloss: pigmento gris pizarra que vira a cobre rosado donde le pega la luz, bajo barniz
+const flip={lo:{value:.06},hi:{value:.46},base:{value:.10},alto:{value:1.0}};
+function pinta(m){m.color.set(0x554f59);m.ior=1.8;m.specularColor.setRGB(3.6,1.55,1.6);m.specularIntensity=1;m.roughness=.34;
+  m.onBeforeCompile=q=>{Object.assign(q.uniforms,{fLo:flip.lo,fHi:flip.hi,fBase:flip.base,fAlto:flip.alto});
+    q.fragmentShader=q.fragmentShader.replace('void main() {','uniform float fLo,fHi,fBase,fAlto;\nvoid main() {').replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+    { vec3 s=reflectedLight.directSpecular+reflectedLight.indirectSpecular; float k=mix(fBase,fAlto,smoothstep(fLo,fHi,dot(s,vec3(.3333)))); reflectedLight.directSpecular*=k; reflectedLight.indirectSpecular*=k; }`)}}
+
+async function baja(u,cb){const x=await fetch(u);if(!x.ok)throw Error(x.status);const tot=+x.headers.get('content-length')||9.3e6,R=x.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await R.read();if(done)break;p.push(value);n+=value.length;cb(Math.min(1,n/tot),n)}return new Blob(p).arrayBuffer()}
+
+async function inicia(){
+  const [buf,cad]=await Promise.all([baja('strattos.glb',(f,n)=>{$('#load').style.setProperty('--p',f*100+'%');$('#load span').textContent=`Cargando la bici… ${(n/1e6).toFixed(1)} MB`}),fetch('cadena.json').then(x=>x.json())]);
+  const L=new T.GLTFLoader(); L.setMeshoptDecoder(T.MeshoptDecoder);
+  bici=(await L.parseAsync(buf,'')).scene; ruta=cad;
+  const an=r.capabilities.getMaxAnisotropy();
+  bici.traverse(o=>{ if(/^(Steer|FrontWheel|RearWheel|Crank|Chain|PulleyG|PulleyT)$/.test(o.name))N[o.name]=o;
+    if(o.isMesh){const m=o.material,d=m.alphaTest>0||m.transparent; o.castShadow=!d; o.receiveShadow=!d;
+      for(const k of['map','normalMap'])if(m[k])m[k].anisotropy=an;
+      if(m.name==='paint'){pinta(m)}
+      if(d){m.transparent=true;m.depthWrite=false;m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-2} }});
+  // cadena: eslabones instanciados que recorren la trayectoria real
+  const ps=[[],[]]; N.Chain.traverse(o=>{const k=/^link_(\d+)/.exec(o.name); if(k&&!links[+k[1]])links[+k[1]]=o});
+  for(const par of[0,1]) links[par].traverse(o=>{if(o.isMesh)ps[par].push({g:o.geometry,m:o.material,l:o===links[par]?new T.Matrix4():o.matrix.clone()})});
+  const cuant=[0,1].map(p=>{const s=new T.Vector3;links[p].matrixWorld.decompose(new T.Vector3,new T.Quaternion,s);return links[p].scale.x});
+  bici.updateMatrixWorld(true);
+  // la cuantización mete escala y desfase en el nodo: se recupera restando la pose teórica
+  const base=[0,1].map(p=>pose(p*12.7,new T.Matrix4()).invert().multiply(links[p].matrixWorld));
+  N.Chain.visible=false; bici.updateMatrixWorld(true);
+  for(const par of[0,1])for(const q of ps[par]){const im=new T.InstancedMesh(q.g,q.m,ruta.n/2);im.userData={par,l:base[par].clone().multiply(q.l)};im.name='cadena__Chain';im.castShadow=true;im.frustumCulled=false;inst.push(im);sc.add(im)}
+  sc.add(bici); cadena(0); r.compile(sc,cam);
+  $('#load').remove(); $('footer').hidden=false; ver('Completa',true); addEventListener('resize',talla); requestAnimationFrame(cuadro);
+}
+// punto de la trayectoria (mm) -> escena (m)
+const P=new T.Vector3,Q=new T.Vector3,X=new T.Vector3,Y=new T.Vector3(0,0,-1),Z=new T.Vector3;
+function en(s,v){const p=ruta.path,L=ruta.L;s=((s%L)+L)%L;let a=0,b=p.length-1;while(b-a>1){const m=a+b>>1;p[m][3]<=s?a=m:b=m}const A=p[a],B=a===p.length-1||p[b][3]<=s?[...p[0].slice(0,3),L]:p[b],t=(s-A[3])/((B[3]-A[3])||1);return v.set((A[0]+(B[0]-A[0])*t)/1e3,(A[1]+(B[1]-A[1])*t)/1e3,-(A[2]+(B[2]-A[2])*t)/1e3)}
+function pose(s,M){en(s,P);en(s+12.7,Q);X.subVectors(Q,P).normalize();Y.set(0,0,-1).addScaledVector(X,X.z).normalize();Z.crossVectors(X,Y);return M.makeBasis(X,Z.clone().negate(),Y.clone().negate()).setPosition(P.add(Q).multiplyScalar(.5))}
+const M=new T.Matrix4;
+function cadena(d){for(const im of inst){for(let i=0;i<ruta.n/2;i++){pose((2*i+im.userData.par)*12.7+d,M);im.setMatrixAt(i,M.multiply(im.userData.l))}im.instanceMatrix.needsUpdate=true}}
+const eje=new T.Vector3(-Math.cos(rad(72)),Math.sin(rad(72)),0);
+function mueve(dt){vel+=((pedalea?1:0)-vel)*(1-Math.exp(-dt*2.2));if(vel<.002&&!pedalea){vel=0;return}
+  const w=vel*4.6*dt;fase+=w;const t=ruta.teeth,mm=fase*50*12.7/(2*Math.PI),g=n=>-mm*2*Math.PI/(n*12.7);
+  N.Crank.rotation.z=-fase;N.RearWheel.rotation.z=N.FrontWheel.rotation.z=g(t.cog);N.PulleyG.rotation.z=-g(t.guide);N.PulleyT.rotation.z=g(t.tension);cadena(mm%ruta.L);pide()}
+
+function talla(){const w=innerWidth,h=innerHeight;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();pide()}
+function ver(n,ya){const[a,b]=VISTAS[n],t=new T.Vector3(...b),p=new T.Vector3(...a),k=Math.max(1,(n==='Completa'||n==='Lateral'?1.12:1.05)/cam.aspect);p.sub(t).multiplyScalar(k).add(t);
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===n));
+  if(ya||still){cam.position.copy(p);oc.target.copy(t);oc.update();pide()}else vuelo={t:0,p0:cam.position.clone(),q0:oc.target.clone(),p,q:t}}
+let ant=0,titulo=true;
+function cuadro(ms){requestAnimationFrame(cuadro);const dt=Math.min(.05,(ms-ant)/1e3);ant=ms;
+  if(vuelo){vuelo.t=Math.min(1,vuelo.t+dt/1.1);const e=1-(1-vuelo.t)**3;
+    const s0=new T.Spherical().setFromVector3(vuelo.p0.clone().sub(vuelo.q0)),s1=new T.Spherical().setFromVector3(vuelo.p.clone().sub(vuelo.q));let d=s1.theta-s0.theta;d-=2*Math.PI*Math.round(d/2/Math.PI);
+    oc.target.lerpVectors(vuelo.q0,vuelo.q,e);cam.position.setFromSpherical(new T.Spherical(s0.radius+(s1.radius-s0.radius)*e,s0.phi+(s1.phi-s0.phi)*e,s0.theta+d*e)).add(oc.target);pide();if(vuelo.t===1)vuelo=null}
+  oc.update();mueve(dt);const lejos=cam.position.distanceTo(oc.target)>2;if(lejos!==titulo)$('header').style.opacity=+(titulo=lejos);if(sucio){sucio=false;r.render(sc,cam)}}
+
+// tocar una parte
+const rc=new T.Raycaster; let abajo=null; const brillo=[];
+cv.addEventListener('pointerdown',e=>{abajo=[e.clientX,e.clientY];vuelo=null});
+cv.addEventListener('pointerup',e=>{if(!abajo||Math.hypot(e.clientX-abajo[0],e.clientY-abajo[1])>6)return;
+  // si el toque cae en un hueco, busca alrededor: rayos y cadena son muy finos
+  const t=e.pointerType==='mouse'?5:11; let h; for(const[x,y]of[[0,0],[t,0],[-t,0],[0,t],[0,-t]]){rc.setFromCamera(new T.Vector2((e.clientX+x)/innerWidth*2-1,1-(e.clientY+y)/innerHeight*2),cam);h=rc.intersectObjects([bici,...inst],true).find(i=>clave(i.object));if(h)break}
+  elige(h&&clave(h.object))});
+function clave(o){for(;o;o=o.parent){const k=/^([a-z]+)__/.exec(o.name);if(k&&PARTES[k[1]])return k[1];if(o===N.Chain)return null}}
+function elige(k){for(const[o,m]of brillo)o.material=m;brillo.length=0;sel=k;pide();const i=$('#info');i.hidden=!k;if(!k)return;
+  const[a,b,c]=PARTES[k];i.querySelector('h2').textContent=a;i.querySelector('b').textContent=b;i.querySelector('p').textContent=c;
+  const marca=o=>{if(!o.isMesh||clave(o)!==k)return;brillo.push([o,o.material]);const v=o.material;o.material=v.clone();if(v.name==='paint')pinta(o.material);o.material.emissive=new T.Color(0xd2541f);o.material.emissiveIntensity=.22;o.material.emissiveMap=null};
+  bici.traverse(marca);inst.forEach(marca)}
+$('#cerrar').onclick=()=>elige(null);
+addEventListener('keydown',e=>{if(e.key==='Escape')elige(null)});
+
+$('nav').innerHTML=Object.keys(VISTAS).map(k=>`<button aria-pressed="false">${k}</button>`).join('');
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){ver(b.textContent);b.scrollIntoView({inline:'center',block:'nearest',behavior:still?'auto':'smooth'})}};
+$('#ped').onclick=e=>{pedalea=!pedalea;e.target.setAttribute('aria-pressed',pedalea)};
+$('#man').oninput=e=>{N.Steer.quaternion.setFromAxisAngle(eje,rad(-e.target.value));pide()};
+$('#man').ondblclick=e=>{e.target.value=0;e.target.oninput(e)};
+talla();
+window.visor={ver,elige,cam,oc,N,pide,sc,r,sun,flip};
+inicia().catch(e=>{console.error(e);const l=$('#load span');if(l)l.textContent='No se pudo cargar el modelo. Recarga la página para intentarlo de nuevo.'});
+</script>
+</body>
+</html>
