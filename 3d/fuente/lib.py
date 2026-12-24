@@ -3,7 +3,7 @@ from mathutils import Vector, Matrix
 from skimage.measure import marching_cubes
 from scipy.interpolate import CubicSpline, PchipInterpolator
 S=0.001
-CACHE='salida/cache/'
+CACHE='salida/cache/'; GEOKEY=''
 os.makedirs(CACHE,exist_ok=True)
 V=lambda *a:np.array(a,float)
 def nrm(v): v=np.asarray(v,float); return v/np.linalg.norm(v)
@@ -224,7 +224,7 @@ def cap(a,b,r1,r2):
 def sdfmesh(name,f,lo,hi,h,tris,key='',ne=None):
     """returns verts, faces, normals (cached)"""
     import inspect,pickle
-    fn=CACHE+name+'_'+hashlib.md5((key+repr((list(lo),list(hi),h,tris,ne) if ne else (list(lo),list(hi),h,tris))).encode()).hexdigest()[:12]+'.npz'
+    fn=CACHE+name+'_'+hashlib.md5((GEOKEY+key+repr((list(lo),list(hi),h,tris,ne) if ne else (list(lo),list(hi),h,tris))).encode()).hexdigest()[:12]+'.npz'
     if os.path.exists(fn): z=np.load(fn); return z['v'],z['f'],z['n']
     B=5; lo=np.asarray(lo,float); nb=np.ceil((np.asarray(hi)-lo)/(B*h)).astype(int); n=nb*B
     g=[lo[i]+(np.arange(nb[i])+.5)*B*h-.5*h for i in range(3)]
